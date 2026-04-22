@@ -1,0 +1,25 @@
+Config: gb_class3_z
+Label column: stress_class_3
+N samples: 2015
+
+Accuracy:           0.4362
+Balanced accuracy:  0.3629
+Macro F1:           0.3491
+Weighted F1:        0.4433
+
+Per-class precision / recall / F1:
+              precision    recall  f1-score   support
+
+        High       0.15      0.25      0.18       155
+         Low       0.59      0.56      0.57      1152
+      Medium       0.30      0.28      0.29       708
+
+    accuracy                           0.44      2015
+   macro avg       0.35      0.36      0.35      2015
+weighted avg       0.45      0.44      0.44      2015
+
+Confusion matrix (rows=true, cols=pred):
+labels: High, Low, Medium
+     39    59    57
+    110   642   400
+    118   392   198

@@ -1,0 +1,25 @@
+Config: rf_class3_raw
+Label column: stress_class_3
+N samples: 2015
+
+Accuracy:           0.5459
+Balanced accuracy:  0.3897
+Macro F1:           0.3892
+Weighted F1:        0.5351
+
+Per-class precision / recall / F1:
+              precision    recall  f1-score   support
+
+        High       0.11      0.06      0.08       155
+         Low       0.64      0.69      0.67      1152
+      Medium       0.43      0.41      0.42       708
+
+    accuracy                           0.55      2015
+   macro avg       0.39      0.39      0.39      2015
+weighted avg       0.53      0.55      0.54      2015
+
+Confusion matrix (rows=true, cols=pred):
+labels: High, Low, Medium
+     10    78    67
+     35   799   318
+     49   368   291

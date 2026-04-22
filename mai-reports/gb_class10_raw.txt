@@ -1,0 +1,41 @@
+Config: gb_class10_raw
+Label column: stress_class_10
+N samples: 2015
+
+Accuracy:           0.1911
+Balanced accuracy:  0.1385
+Macro F1:           0.1212
+Weighted F1:        0.1875
+MAE (int label):    1.9926
+Off-by-one acc:     0.4610
+
+Per-class precision / recall / F1:
+              precision    recall  f1-score   support
+
+           1       0.30      0.31      0.30       475
+           2       0.17      0.19      0.18       309
+           3       0.27      0.22      0.24       368
+           4       0.08      0.07      0.07       333
+           5       0.14      0.24      0.18       209
+           6       0.15      0.12      0.14       166
+           7       0.06      0.01      0.02        74
+           8       0.00      0.00      0.00        56
+           9       0.04      0.22      0.07        18
+          10       0.00      0.00      0.00         7
+
+    accuracy                           0.19      2015
+   macro avg       0.12      0.14      0.12      2015
+weighted avg       0.19      0.19      0.19      2015
+
+Confusion matrix (rows=true, cols=pred):
+labels: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+    147   103    55    93    63     8     1     2     0     3
+     95    58    41    68    31     9     7     0     0     0
+     86    52    82    44    74    22     5     0     2     1
+     86    35    48    23    62    26     0     0    53     0
+     21    31    31    20    50    27     0     0    28     1
+     13    37    31     8    40    20     2     9     5     1
+     18    11    12    10    12     9     1     0     1     0
+     12     6     4    14    13     6     1     0     0     0
+      4     1     4     1     1     3     0     0     4     0
+      7     0     0     0     0     0     0     0     0     0
