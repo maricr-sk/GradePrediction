@@ -18,6 +18,10 @@ BASELINE_NORMALIZED_COLUMNS = [
     "acc_motion_energy",
 ]
 
+EDA_MOTION_SUBWINDOW_SECONDS = 5.0
+EDA_MOTION_CUTOFF_MAD = 1.5
+EDA_MIN_CLEAN_FRACTION = 0.25
+
 
 def _fill_missing(values: np.ndarray) -> np.ndarray:
     values = values.astype(float)
@@ -46,14 +50,21 @@ def _safe_filter(values: np.ndarray, sampling_rate: float | None, cutoff: float,
         return values
 
 
-def _signal_values_for_window(signal_data: Signal, start_seconds: float, end_seconds: float) -> pd.DataFrame:
+def _signal_values_and_times_for_window(
+    signal_data: Signal, start_seconds: float, end_seconds: float
+) -> tuple[pd.DataFrame, np.ndarray]:
     if signal_data.values.empty:
-        return signal_data.values
+        return signal_data.values, np.array([])
     if signal_data.name == "IBI":
         mask = (signal_data.time_seconds >= start_seconds) & (signal_data.time_seconds < end_seconds)
     else:
         mask = (signal_data.time_seconds >= start_seconds) & (signal_data.time_seconds < end_seconds)
-    return signal_data.values.loc[mask].reset_index(drop=True)
+    return signal_data.values.loc[mask].reset_index(drop=True), signal_data.time_seconds[mask]
+
+
+def _signal_values_for_window(signal_data: Signal, start_seconds: float, end_seconds: float) -> pd.DataFrame:
+    values, _ = _signal_values_and_times_for_window(signal_data, start_seconds, end_seconds)
+    return values
 
 
 def _series_stats(prefix: str, values: np.ndarray) -> dict[str, float]:
@@ -120,6 +131,126 @@ def _motion_quality_features(values: np.ndarray) -> dict[str, float]:
     }
 
 
+def _subwindow_bounds(start_seconds: float, end_seconds: float, subwindow_seconds: float) -> list[tuple[float, float]]:
+    if subwindow_seconds <= 0:
+        raise ValueError("EDA motion subwindow seconds must be positive.")
+    if end_seconds <= start_seconds:
+        return []
+    bounds: list[tuple[float, float]] = []
+    current = start_seconds
+    while current < end_seconds:
+        next_end = min(current + subwindow_seconds, end_seconds)
+        if next_end > current:
+            bounds.append((current, next_end))
+        current = next_end
+    return bounds
+
+
+def _acc_motion_series_for_window(
+    acc_signal: Signal | None, start_seconds: float, end_seconds: float
+) -> tuple[np.ndarray, np.ndarray]:
+    if acc_signal is None:
+        return np.array([]), np.array([])
+    window, times = _signal_values_and_times_for_window(acc_signal, start_seconds, end_seconds)
+    if window.empty or not {"acc_x", "acc_y", "acc_z"}.issubset(window.columns):
+        return np.array([]), np.array([])
+    axes = [
+        _safe_filter(window[column].to_numpy(dtype=float), acc_signal.sampling_rate, 0.5, "high")
+        for column in ["acc_x", "acc_y", "acc_z"]
+    ]
+    return times, np.sqrt((np.vstack(axes).T**2).sum(axis=1))
+
+
+def _adaptive_motion_cutoff(energies: np.ndarray, cutoff_mad: float) -> float:
+    finite = energies[np.isfinite(energies)]
+    if finite.size == 0:
+        return np.nan
+    median = float(np.median(finite))
+    mad = float(np.median(np.abs(finite - median)))
+    if mad <= 1e-12:
+        return median
+    return median + cutoff_mad * 1.4826 * mad
+
+
+def _eda_motion_cleaning_features(
+    total_subwindows: int,
+    clean_subwindows: int,
+    energies: np.ndarray,
+    cutoff: float,
+    insufficient_clean_data: bool,
+) -> dict[str, float]:
+    finite = energies[np.isfinite(energies)]
+    clean_fraction = clean_subwindows / total_subwindows if total_subwindows else np.nan
+    return {
+        "eda_motion_subwindows_total": float(total_subwindows),
+        "eda_motion_subwindows_clean": float(clean_subwindows),
+        "eda_motion_clean_fraction": float(clean_fraction) if np.isfinite(clean_fraction) else np.nan,
+        "eda_motion_energy_mean": float(np.mean(finite)) if finite.size else np.nan,
+        "eda_motion_energy_max": float(np.max(finite)) if finite.size else np.nan,
+        "eda_motion_energy_cutoff": float(cutoff) if np.isfinite(cutoff) else np.nan,
+        "eda_motion_cleaned": float(clean_subwindows < total_subwindows) if total_subwindows else 0.0,
+        "eda_motion_insufficient_clean": float(insufficient_clean_data),
+    }
+
+
+def _low_motion_eda_values(
+    eda_signal: Signal,
+    acc_signal: Signal | None,
+    start_seconds: float,
+    end_seconds: float,
+    subwindow_seconds: float,
+    cutoff_mad: float,
+    min_clean_fraction: float,
+) -> tuple[np.ndarray, dict[str, float]]:
+    if cutoff_mad < 0:
+        raise ValueError("EDA motion cutoff MAD must be non-negative.")
+    if not 0 <= min_clean_fraction <= 1:
+        raise ValueError("EDA minimum clean fraction must be in the interval [0, 1].")
+
+    eda_window, eda_times = _signal_values_and_times_for_window(eda_signal, start_seconds, end_seconds)
+    column = "eda" if "eda" in eda_window else None
+    values = eda_window[column].to_numpy(dtype=float) if column else np.array([])
+    if values.size == 0:
+        return values, _eda_motion_cleaning_features(0, 0, np.array([]), np.nan, False)
+
+    acc_times, acc_motion = _acc_motion_series_for_window(acc_signal, start_seconds, end_seconds)
+    bounds = _subwindow_bounds(start_seconds, end_seconds, subwindow_seconds)
+    if acc_motion.size == 0 or acc_times.size == 0 or not bounds:
+        return values, _eda_motion_cleaning_features(0, 0, np.array([]), np.nan, False)
+
+    energies = []
+    for sub_start, sub_end in bounds:
+        mask = (acc_times >= sub_start) & (acc_times < sub_end)
+        subwindow_motion = acc_motion[mask]
+        energies.append(float(np.nanmean(subwindow_motion**2)) if subwindow_motion.size else np.nan)
+    energy_values = np.asarray(energies, dtype=float)
+    cutoff = _adaptive_motion_cutoff(energy_values, cutoff_mad)
+    clean_bounds = [
+        (sub_start, sub_end)
+        for (sub_start, sub_end), energy in zip(bounds, energy_values, strict=False)
+        if np.isfinite(energy) and np.isfinite(cutoff) and energy <= cutoff
+    ]
+    clean_fraction = len(clean_bounds) / len(bounds) if bounds else 0.0
+    insufficient_clean_data = clean_fraction < min_clean_fraction
+    quality_features = _eda_motion_cleaning_features(
+        len(bounds), len(clean_bounds), energy_values, cutoff, insufficient_clean_data
+    )
+    if insufficient_clean_data:
+        return np.array([], dtype=float), quality_features
+
+    keep = np.zeros_like(eda_times, dtype=bool)
+    for sub_start, sub_end in clean_bounds:
+        keep |= (eda_times >= sub_start) & (eda_times < sub_end)
+    return values[keep], quality_features
+
+
+def _eda_features_from_values(values: np.ndarray, sampling_rate: float | None) -> dict[str, float]:
+    values = _safe_filter(values, sampling_rate, 1.9, "low")
+    features = _series_stats("eda", values)
+    features.update(_trendline_features(values, sampling_rate))
+    return features
+
+
 def _trendline_features(values: np.ndarray, sampling_rate: float | None, prefix: str = "eda_trend") -> dict[str, float]:
     values = _fill_missing(values)
     if values.size == 0 or np.all(np.isnan(values)):
@@ -153,7 +284,16 @@ def _trendline_features(values: np.ndarray, sampling_rate: float | None, prefix:
     }
 
 
-def _features_for_signal(signal_data: Signal, start_seconds: float, end_seconds: float) -> dict[str, float]:
+def _features_for_signal(
+    signal_data: Signal,
+    start_seconds: float,
+    end_seconds: float,
+    acc_signal: Signal | None = None,
+    eda_motion_cleaning: bool = True,
+    eda_motion_subwindow_seconds: float = EDA_MOTION_SUBWINDOW_SECONDS,
+    eda_motion_cutoff_mad: float = EDA_MOTION_CUTOFF_MAD,
+    eda_min_clean_fraction: float = EDA_MIN_CLEAN_FRACTION,
+) -> dict[str, float]:
     window = _signal_values_for_window(signal_data, start_seconds, end_seconds)
     features: dict[str, float] = {}
     if signal_data.name == "ACC":
@@ -182,9 +322,18 @@ def _features_for_signal(signal_data: Signal, start_seconds: float, end_seconds:
     column = window.columns[0] if not window.empty else None
     values = window[column].to_numpy(dtype=float) if column else np.array([])
     if signal_data.name == "EDA":
-        values = _safe_filter(values, signal_data.sampling_rate, 1.9, "low")
-        features.update(_series_stats("eda", values))
-        features.update(_trendline_features(values, signal_data.sampling_rate))
+        if eda_motion_cleaning:
+            values, quality_features = _low_motion_eda_values(
+                signal_data,
+                acc_signal,
+                start_seconds,
+                end_seconds,
+                eda_motion_subwindow_seconds,
+                eda_motion_cutoff_mad,
+                eda_min_clean_fraction,
+            )
+            features.update(quality_features)
+        features.update(_eda_features_from_values(values, signal_data.sampling_rate))
     elif signal_data.name == "BVP":
         features.update(_series_stats("bvp", _safe_filter(values, signal_data.sampling_rate, 0.5, "high")))
     elif signal_data.name == "HR":
@@ -220,6 +369,40 @@ def _single_column_segment_trend(
     return _trendline_features(values, signal_data.sampling_rate, prefix=feature_prefix)
 
 
+def _eda_segment_trend(
+    segment: LabeledSegment,
+    eda_motion_cleaning: bool,
+    eda_motion_subwindow_seconds: float,
+    eda_motion_cutoff_mad: float,
+    eda_min_clean_fraction: float,
+) -> dict[str, float]:
+    if "EDA" in segment.dropped_signals:
+        return {}
+    eda_signal = segment.session.signals.get("EDA")
+    if eda_signal is None:
+        return {}
+    if not eda_motion_cleaning:
+        return _single_column_segment_trend(
+            segment,
+            signal_name="EDA",
+            column_name="eda",
+            feature_prefix="eda_paper_trend",
+            lowpass_cutoff=1.9,
+        )
+
+    values, _ = _low_motion_eda_values(
+        eda_signal,
+        segment.session.signals.get("ACC") if "ACC" not in segment.dropped_signals else None,
+        segment.start_seconds,
+        segment.end_seconds,
+        eda_motion_subwindow_seconds,
+        eda_motion_cutoff_mad,
+        eda_min_clean_fraction,
+    )
+    values = _safe_filter(values, eda_signal.sampling_rate, 1.9, "low")
+    return _trendline_features(values, eda_signal.sampling_rate, prefix="eda_paper_trend")
+
+
 def _acc_movement_segment_trend(segment: LabeledSegment) -> dict[str, float]:
     if "ACC" in segment.dropped_signals:
         return {}
@@ -237,15 +420,21 @@ def _acc_movement_segment_trend(segment: LabeledSegment) -> dict[str, float]:
     return _trendline_features(movement, acc_signal.sampling_rate, prefix="acc_movement_paper_trend")
 
 
-def _paper_trend_features_for_segment(segment: LabeledSegment) -> dict[str, float]:
+def _paper_trend_features_for_segment(
+    segment: LabeledSegment,
+    eda_motion_cleaning: bool = True,
+    eda_motion_subwindow_seconds: float = EDA_MOTION_SUBWINDOW_SECONDS,
+    eda_motion_cutoff_mad: float = EDA_MOTION_CUTOFF_MAD,
+    eda_min_clean_fraction: float = EDA_MIN_CLEAN_FRACTION,
+) -> dict[str, float]:
     features: dict[str, float] = {}
     features.update(
-        _single_column_segment_trend(
+        _eda_segment_trend(
             segment,
-            signal_name="EDA",
-            column_name="eda",
-            feature_prefix="eda_paper_trend",
-            lowpass_cutoff=1.9,
+            eda_motion_cleaning,
+            eda_motion_subwindow_seconds,
+            eda_motion_cutoff_mad,
+            eda_min_clean_fraction,
         )
     )
     features.update(
@@ -288,10 +477,24 @@ def _window_bounds(start_seconds: float, end_seconds: float, window_seconds: flo
     return bounds
 
 
-def features_for_segment(segment: LabeledSegment, window_seconds: float, overlap: float) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
+def features_for_segment(
+    segment: LabeledSegment,
+    window_seconds: float,
+    overlap: float,
+    eda_motion_cleaning: bool = True,
+    eda_motion_subwindow_seconds: float = EDA_MOTION_SUBWINDOW_SECONDS,
+    eda_motion_cutoff_mad: float = EDA_MOTION_CUTOFF_MAD,
+    eda_min_clean_fraction: float = EDA_MIN_CLEAN_FRACTION,
+) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     rows: list[dict[str, object]] = []
     report_rows: list[dict[str, object]] = []
-    paper_trend_features = _paper_trend_features_for_segment(segment)
+    paper_trend_features = _paper_trend_features_for_segment(
+        segment,
+        eda_motion_cleaning=eda_motion_cleaning,
+        eda_motion_subwindow_seconds=eda_motion_subwindow_seconds,
+        eda_motion_cutoff_mad=eda_motion_cutoff_mad,
+        eda_min_clean_fraction=eda_min_clean_fraction,
+    )
     for window_index, (start_seconds, end_seconds) in enumerate(
         _window_bounds(segment.start_seconds, segment.end_seconds, window_seconds, overlap)
     ):
@@ -317,7 +520,36 @@ def features_for_segment(segment: LabeledSegment, window_seconds: float, overlap
                     }
                 )
                 continue
-            row.update(_features_for_signal(signal_data, start_seconds, end_seconds))
+            row.update(
+                _features_for_signal(
+                    signal_data,
+                    start_seconds,
+                    end_seconds,
+                    acc_signal=segment.session.signals.get("ACC") if "ACC" not in segment.dropped_signals else None,
+                    eda_motion_cleaning=eda_motion_cleaning,
+                    eda_motion_subwindow_seconds=eda_motion_subwindow_seconds,
+                    eda_motion_cutoff_mad=eda_motion_cutoff_mad,
+                    eda_min_clean_fraction=eda_min_clean_fraction,
+                )
+            )
+            if signal_name == "EDA" and eda_motion_cleaning and "eda_motion_subwindows_total" in row:
+                total = row["eda_motion_subwindows_total"]
+                clean = row["eda_motion_subwindows_clean"]
+                insufficient = bool(row["eda_motion_insufficient_clean"])
+                if total and (clean < total or insufficient):
+                    report_rows.append(
+                        {
+                            "subject": segment.subject,
+                            "stage": segment.stage,
+                            "window_start": start_seconds,
+                            "action": "clean_eda_motion_artifacts",
+                            "reason": "EDA features computed from low-ACC-motion subwindows",
+                            "eda_motion_subwindows_total": total,
+                            "eda_motion_subwindows_clean": clean,
+                            "eda_motion_clean_fraction": row["eda_motion_clean_fraction"],
+                            "eda_motion_insufficient_clean": insufficient,
+                        }
+                    )
         rows.append(row)
     if not rows:
         report_rows.append(
@@ -361,11 +593,23 @@ def build_feature_table(
     overlap: float = 0.5,
     full_signal_model: bool = True,
     baseline_normalize: bool = False,
+    eda_motion_cleaning: bool = True,
+    eda_motion_subwindow_seconds: float = EDA_MOTION_SUBWINDOW_SECONDS,
+    eda_motion_cutoff_mad: float = EDA_MOTION_CUTOFF_MAD,
+    eda_min_clean_fraction: float = EDA_MIN_CLEAN_FRACTION,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     segments, report_rows = build_labeled_segments(wearable_root, full_signal_model=full_signal_model)
     feature_rows: list[dict[str, object]] = []
     for segment in segments:
-        rows, segment_report = features_for_segment(segment, window_seconds, overlap)
+        rows, segment_report = features_for_segment(
+            segment,
+            window_seconds,
+            overlap,
+            eda_motion_cleaning=eda_motion_cleaning,
+            eda_motion_subwindow_seconds=eda_motion_subwindow_seconds,
+            eda_motion_cutoff_mad=eda_motion_cutoff_mad,
+            eda_min_clean_fraction=eda_min_clean_fraction,
+        )
         feature_rows.extend(rows)
         report_rows.extend(segment_report)
     features = pd.DataFrame(feature_rows)

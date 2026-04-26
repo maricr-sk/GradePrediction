@@ -267,6 +267,7 @@ def train_and_evaluate(
     feature_mode: str = "none",
     selection_percentiles: list[int] | None = None,
     pca_variances: list[float] | None = None,
+    feature_metadata: dict[str, Any] | None = None,
     random_state: int = 42,
 ) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -371,6 +372,7 @@ def train_and_evaluate(
         "binning": final_bin_info,
         "label_order": LABEL_ORDER,
         "motion_filter": final_motion_filter,
+        "feature_metadata": feature_metadata or {},
         "feature_mode": feature_mode,
     }
     joblib.dump(bundle, output_dir / f"stress_model_{binning}.joblib")
@@ -383,6 +385,7 @@ def train_and_evaluate(
         "selection_percentiles": selection_percentiles or [50, 75],
         "pca_variances": pca_variances or [0.9, 0.95],
         "motion_filter_column": MOTION_FILTER_COLUMN,
+        "feature_metadata": feature_metadata or {},
         "feature_columns": cols,
         "n_rows": int(len(features)),
         "n_subjects": int(features["subject"].nunique()),

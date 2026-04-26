@@ -43,6 +43,29 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Add per-subject delta/ratio features relative to that subject's Baseline windows.",
     )
+    parser.add_argument(
+        "--disable-eda-motion-cleaning",
+        action="store_true",
+        help="Disable ACC-informed EDA artifact handling.",
+    )
+    parser.add_argument(
+        "--eda-motion-subwindow-seconds",
+        type=float,
+        default=5.0,
+        help="Seconds per ACC subwindow used to decide which EDA samples are low-motion.",
+    )
+    parser.add_argument(
+        "--eda-motion-cutoff-mad",
+        type=float,
+        default=1.5,
+        help="Adaptive cutoff in scaled MADs above median ACC motion energy for EDA cleaning.",
+    )
+    parser.add_argument(
+        "--eda-min-clean-fraction",
+        type=float,
+        default=0.25,
+        help="Minimum fraction of low-motion subwindows required before emitting EDA features.",
+    )
     parser.add_argument("--random-state", type=int, default=42)
     return parser.parse_args()
 
@@ -57,6 +80,10 @@ def main() -> None:
         overlap=args.overlap,
         full_signal_model=True,
         baseline_normalize=args.baseline_normalize,
+        eda_motion_cleaning=not args.disable_eda_motion_cleaning,
+        eda_motion_subwindow_seconds=args.eda_motion_subwindow_seconds,
+        eda_motion_cutoff_mad=args.eda_motion_cutoff_mad,
+        eda_min_clean_fraction=args.eda_min_clean_fraction,
     )
     if features.empty:
         raise SystemExit("No features were produced. Check input paths and tag mappings.")
@@ -77,6 +104,13 @@ def main() -> None:
         feature_mode=args.feature_mode,
         selection_percentiles=args.selection_percentiles,
         pca_variances=args.pca_variances,
+        feature_metadata={
+            "baseline_normalize": args.baseline_normalize,
+            "eda_motion_cleaning": not args.disable_eda_motion_cleaning,
+            "eda_motion_subwindow_seconds": args.eda_motion_subwindow_seconds,
+            "eda_motion_cutoff_mad": args.eda_motion_cutoff_mad,
+            "eda_min_clean_fraction": args.eda_min_clean_fraction,
+        },
         random_state=args.random_state,
     )
     best = metrics["best_model"]
