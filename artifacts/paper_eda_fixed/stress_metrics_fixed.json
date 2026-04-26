@@ -1,0 +1,2945 @@
+{
+  "binning": "fixed",
+  "use_smote": false,
+  "feature_columns": [
+    "eda_paper_trend_start_mean",
+    "eda_paper_trend_mid_mean",
+    "eda_paper_trend_end_mean",
+    "eda_paper_trend_start_var",
+    "eda_paper_trend_mid_var",
+    "eda_paper_trend_end_var",
+    "eda_paper_trend_ratio_mid_over_edges",
+    "eda_paper_trend_diff_mean",
+    "eda_paper_trend_diff_var",
+    "acc_x_mean",
+    "acc_x_std",
+    "acc_x_min",
+    "acc_x_max",
+    "acc_y_mean",
+    "acc_y_std",
+    "acc_y_min",
+    "acc_y_max",
+    "acc_z_mean",
+    "acc_z_std",
+    "acc_z_min",
+    "acc_z_max",
+    "acc_magnitude_mean",
+    "acc_magnitude_std",
+    "acc_magnitude_min",
+    "acc_magnitude_max",
+    "bvp_mean",
+    "bvp_std",
+    "bvp_min",
+    "bvp_max",
+    "eda_mean",
+    "eda_std",
+    "eda_min",
+    "eda_max",
+    "eda_trend_start_mean",
+    "eda_trend_mid_mean",
+    "eda_trend_end_mean",
+    "eda_trend_start_var",
+    "eda_trend_mid_var",
+    "eda_trend_end_var",
+    "eda_trend_ratio_mid_over_edges",
+    "eda_trend_diff_mean",
+    "eda_trend_diff_var",
+    "hr_mean",
+    "hr_std",
+    "hr_min",
+    "hr_max",
+    "temp_mean",
+    "temp_std",
+    "temp_min",
+    "temp_max",
+    "ibi_mean",
+    "ibi_std",
+    "ibi_min",
+    "ibi_max"
+  ],
+  "n_rows": 1832,
+  "n_subjects": 35,
+  "overall_class_counts": {
+    "low": 1044,
+    "medium": 647,
+    "high": 141
+  },
+  "best_model": {
+    "model": "svm_rbf",
+    "folds": 5,
+    "mean_macro_f1": 0.36352382844609293,
+    "mean_balanced_accuracy": 0.39990091689001206,
+    "mean_accuracy": 0.461549356034683
+  },
+  "model_summary": [
+    {
+      "model": "dummy",
+      "folds": 5,
+      "mean_macro_f1": 0.24200046180534723,
+      "mean_balanced_accuracy": 0.3333333333333333,
+      "mean_accuracy": 0.5701308656237818
+    },
+    {
+      "model": "logistic_regression",
+      "folds": 5,
+      "mean_macro_f1": 0.29305633428234773,
+      "mean_balanced_accuracy": 0.31039321671083303,
+      "mean_accuracy": 0.3821034421044067
+    },
+    {
+      "model": "svm_rbf",
+      "folds": 5,
+      "mean_macro_f1": 0.36352382844609293,
+      "mean_balanced_accuracy": 0.39990091689001206,
+      "mean_accuracy": 0.461549356034683
+    },
+    {
+      "model": "random_forest",
+      "folds": 5,
+      "mean_macro_f1": 0.3394231045879235,
+      "mean_balanced_accuracy": 0.34914670128049796,
+      "mean_accuracy": 0.5047949722738667
+    },
+    {
+      "model": "gradient_boosting",
+      "folds": 5,
+      "mean_macro_f1": 0.3492562892981193,
+      "mean_balanced_accuracy": 0.35125080485698895,
+      "mean_accuracy": 0.5036237289500832
+    }
+  ],
+  "fold_results": [
+    {
+      "accuracy": 0.5776566757493188,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.24409902130109384,
+      "classification_report": {
+        "low": {
+          "precision": 0.5776566757493188,
+          "recall": 1.0,
+          "f1-score": 0.7322970639032815,
+          "support": 212.0
+        },
+        "medium": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 126.0
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 29.0
+        },
+        "accuracy": 0.5776566757493188,
+        "macro avg": {
+          "precision": 0.19255222524977292,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.24409902130109384,
+          "support": 367.0
+        },
+        "weighted avg": {
+          "precision": 0.33368723503775366,
+          "recall": 0.5776566757493188,
+          "f1-score": 0.4230162875953561,
+          "support": 367.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          212,
+          0,
+          0
+        ],
+        [
+          126,
+          0,
+          0
+        ],
+        [
+          29,
+          0,
+          0
+        ]
+      ],
+      "fold": 0,
+      "model": "dummy",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S04",
+        "S05",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "f02",
+        "f03",
+        "f04",
+        "f05",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S03",
+        "S06",
+        "S11",
+        "S18",
+        "f01",
+        "f11",
+        "f12"
+      ],
+      "train_class_counts": {
+        "low": 832,
+        "medium": 521,
+        "high": 112
+      },
+      "valid_class_counts": {
+        "low": 212,
+        "medium": 126,
+        "high": 29
+      }
+    },
+    {
+      "accuracy": 0.5524079320113314,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.23722627737226276,
+      "classification_report": {
+        "low": {
+          "precision": 0.5524079320113314,
+          "recall": 1.0,
+          "f1-score": 0.7116788321167883,
+          "support": 195.0
+        },
+        "medium": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 123.0
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 35.0
+        },
+        "accuracy": 0.5524079320113314,
+        "macro avg": {
+          "precision": 0.18413597733711048,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.23722627737226276,
+          "support": 353.0
+        },
+        "weighted avg": {
+          "precision": 0.30515452334903576,
+          "recall": 0.5524079320113314,
+          "f1-score": 0.39313703190587457,
+          "support": 353.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          195,
+          0,
+          0
+        ],
+        [
+          123,
+          0,
+          0
+        ],
+        [
+          35,
+          0,
+          0
+        ]
+      ],
+      "fold": 1,
+      "model": "dummy",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S14",
+        "S15",
+        "S16",
+        "S18",
+        "f01",
+        "f02",
+        "f03",
+        "f05",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f14",
+        "f15",
+        "f16",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S02",
+        "S07",
+        "S13",
+        "S17",
+        "f04",
+        "f13",
+        "f17"
+      ],
+      "train_class_counts": {
+        "low": 849,
+        "medium": 524,
+        "high": 106
+      },
+      "valid_class_counts": {
+        "low": 195,
+        "medium": 123,
+        "high": 35
+      }
+    },
+    {
+      "accuracy": 0.5737704918032787,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.24305555555555555,
+      "classification_report": {
+        "low": {
+          "precision": 0.5737704918032787,
+          "recall": 1.0,
+          "f1-score": 0.7291666666666666,
+          "support": 210.0
+        },
+        "medium": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 131.0
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 25.0
+        },
+        "accuracy": 0.5737704918032787,
+        "macro avg": {
+          "precision": 0.1912568306010929,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.24305555555555555,
+          "support": 366.0
+        },
+        "weighted avg": {
+          "precision": 0.3292125772641763,
+          "recall": 0.5737704918032787,
+          "f1-score": 0.4183743169398907,
+          "support": 366.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          210,
+          0,
+          0
+        ],
+        [
+          131,
+          0,
+          0
+        ],
+        [
+          25,
+          0,
+          0
+        ]
+      ],
+      "fold": 2,
+      "model": "dummy",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "f01",
+        "f02",
+        "f03",
+        "f04",
+        "f05",
+        "f09",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f16",
+        "f17"
+      ],
+      "valid_subjects": [
+        "S01",
+        "f06",
+        "f08",
+        "f10",
+        "f15",
+        "f18"
+      ],
+      "train_class_counts": {
+        "low": 834,
+        "medium": 516,
+        "high": 116
+      },
+      "valid_class_counts": {
+        "low": 210,
+        "medium": 131,
+        "high": 25
+      }
+    },
+    {
+      "accuracy": 0.5440414507772021,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.2348993288590604,
+      "classification_report": {
+        "low": {
+          "precision": 0.5440414507772021,
+          "recall": 1.0,
+          "f1-score": 0.7046979865771812,
+          "support": 210.0
+        },
+        "medium": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 153.0
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 23.0
+        },
+        "accuracy": 0.5440414507772021,
+        "macro avg": {
+          "precision": 0.18134715025906736,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.2348993288590604,
+          "support": 386.0
+        },
+        "weighted avg": {
+          "precision": 0.29598110016376283,
+          "recall": 0.5440414507772021,
+          "f1-score": 0.38338491497722293,
+          "support": 386.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          210,
+          0,
+          0
+        ],
+        [
+          153,
+          0,
+          0
+        ],
+        [
+          23,
+          0,
+          0
+        ]
+      ],
+      "fold": 3,
+      "model": "dummy",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S11",
+        "S12",
+        "S13",
+        "S16",
+        "S17",
+        "S18",
+        "f01",
+        "f03",
+        "f04",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f15",
+        "f16",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S08",
+        "S09",
+        "S10",
+        "S14",
+        "S15",
+        "f02",
+        "f05",
+        "f14"
+      ],
+      "train_class_counts": {
+        "low": 834,
+        "medium": 494,
+        "high": 118
+      },
+      "valid_class_counts": {
+        "low": 210,
+        "medium": 153,
+        "high": 23
+      }
+    },
+    {
+      "accuracy": 0.6027777777777777,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.2507221259387637,
+      "classification_report": {
+        "low": {
+          "precision": 0.6027777777777777,
+          "recall": 1.0,
+          "f1-score": 0.7521663778162911,
+          "support": 217.0
+        },
+        "medium": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 114.0
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 29.0
+        },
+        "accuracy": 0.6027777777777777,
+        "macro avg": {
+          "precision": 0.20092592592592592,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.2507221259387637,
+          "support": 360.0
+        },
+        "weighted avg": {
+          "precision": 0.36334104938271605,
+          "recall": 0.6027777777777777,
+          "f1-score": 0.45338917773926435,
+          "support": 360.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          217,
+          0,
+          0
+        ],
+        [
+          114,
+          0,
+          0
+        ],
+        [
+          29,
+          0,
+          0
+        ]
+      ],
+      "fold": 4,
+      "model": "dummy",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S03",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S13",
+        "S14",
+        "S15",
+        "S17",
+        "S18",
+        "f01",
+        "f02",
+        "f04",
+        "f05",
+        "f06",
+        "f08",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S04",
+        "S05",
+        "S12",
+        "S16",
+        "f03",
+        "f09",
+        "f16"
+      ],
+      "train_class_counts": {
+        "low": 827,
+        "medium": 533,
+        "high": 112
+      },
+      "valid_class_counts": {
+        "low": 217,
+        "medium": 114,
+        "high": 29
+      }
+    },
+    {
+      "accuracy": 0.3542234332425068,
+      "balanced_accuracy": 0.30550477980536533,
+      "macro_f1": 0.2610044140017528,
+      "classification_report": {
+        "low": {
+          "precision": 0.5527638190954773,
+          "recall": 0.5188679245283019,
+          "f1-score": 0.5352798053527981,
+          "support": 212.0
+        },
+        "medium": {
+          "precision": 0.21153846153846154,
+          "recall": 0.0873015873015873,
+          "f1-score": 0.12359550561797752,
+          "support": 126.0
+        },
+        "high": {
+          "precision": 0.07758620689655173,
+          "recall": 0.3103448275862069,
+          "f1-score": 0.12413793103448276,
+          "support": 29.0
+        },
+        "accuracy": 0.3542234332425068,
+        "macro avg": {
+          "precision": 0.2806294958434969,
+          "recall": 0.3055047798053654,
+          "f1-score": 0.2610044140017528,
+          "support": 367.0
+        },
+        "weighted avg": {
+          "precision": 0.3980647842018729,
+          "recall": 0.3542234332425068,
+          "f1-score": 0.3614505516148729,
+          "support": 367.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          110,
+          30,
+          72
+        ],
+        [
+          80,
+          11,
+          35
+        ],
+        [
+          9,
+          11,
+          9
+        ]
+      ],
+      "fold": 0,
+      "model": "logistic_regression",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S04",
+        "S05",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "f02",
+        "f03",
+        "f04",
+        "f05",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S03",
+        "S06",
+        "S11",
+        "S18",
+        "f01",
+        "f11",
+        "f12"
+      ],
+      "train_class_counts": {
+        "low": 832,
+        "medium": 521,
+        "high": 112
+      },
+      "valid_class_counts": {
+        "low": 212,
+        "medium": 126,
+        "high": 29
+      }
+    },
+    {
+      "accuracy": 0.3937677053824363,
+      "balanced_accuracy": 0.3131302302034009,
+      "macro_f1": 0.2988717784790444,
+      "classification_report": {
+        "low": {
+          "precision": 0.7151515151515152,
+          "recall": 0.6051282051282051,
+          "f1-score": 0.6555555555555556,
+          "support": 195.0
+        },
+        "medium": {
+          "precision": 0.23214285714285715,
+          "recall": 0.10569105691056911,
+          "f1-score": 0.1452513966480447,
+          "support": 123.0
+        },
+        "high": {
+          "precision": 0.06060606060606061,
+          "recall": 0.22857142857142856,
+          "f1-score": 0.09580838323353294,
+          "support": 35.0
+        },
+        "accuracy": 0.3937677053824363,
+        "macro avg": {
+          "precision": 0.33596681096681097,
+          "recall": 0.3131302302034009,
+          "f1-score": 0.2988717784790444,
+          "support": 353.0
+        },
+        "weighted avg": {
+          "precision": 0.4819527733833683,
+          "recall": 0.3937677053824363,
+          "f1-score": 0.42224517998361605,
+          "support": 353.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          118,
+          36,
+          41
+        ],
+        [
+          27,
+          13,
+          83
+        ],
+        [
+          20,
+          7,
+          8
+        ]
+      ],
+      "fold": 1,
+      "model": "logistic_regression",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S14",
+        "S15",
+        "S16",
+        "S18",
+        "f01",
+        "f02",
+        "f03",
+        "f05",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f14",
+        "f15",
+        "f16",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S02",
+        "S07",
+        "S13",
+        "S17",
+        "f04",
+        "f13",
+        "f17"
+      ],
+      "train_class_counts": {
+        "low": 849,
+        "medium": 524,
+        "high": 106
+      },
+      "valid_class_counts": {
+        "low": 195,
+        "medium": 123,
+        "high": 35
+      }
+    },
+    {
+      "accuracy": 0.4781420765027322,
+      "balanced_accuracy": 0.3742784442021083,
+      "macro_f1": 0.3689989583464659,
+      "classification_report": {
+        "low": {
+          "precision": 0.6625766871165644,
+          "recall": 0.5142857142857142,
+          "f1-score": 0.579088471849866,
+          "support": 210.0
+        },
+        "medium": {
+          "precision": 0.39751552795031053,
+          "recall": 0.48854961832061067,
+          "f1-score": 0.4383561643835616,
+          "support": 131.0
+        },
+        "high": {
+          "precision": 0.07142857142857142,
+          "recall": 0.12,
+          "f1-score": 0.08955223880597014,
+          "support": 25.0
+        },
+        "accuracy": 0.4781420765027322,
+        "macro avg": {
+          "precision": 0.3771735954984821,
+          "recall": 0.3742784442021083,
+          "f1-score": 0.3689989583464659,
+          "support": 366.0
+        },
+        "weighted avg": {
+          "precision": 0.5273261003871133,
+          "recall": 0.4781420765027322,
+          "f1-score": 0.4952788048985456,
+          "support": 366.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          108,
+          81,
+          21
+        ],
+        [
+          49,
+          64,
+          18
+        ],
+        [
+          6,
+          16,
+          3
+        ]
+      ],
+      "fold": 2,
+      "model": "logistic_regression",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "f01",
+        "f02",
+        "f03",
+        "f04",
+        "f05",
+        "f09",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f16",
+        "f17"
+      ],
+      "valid_subjects": [
+        "S01",
+        "f06",
+        "f08",
+        "f10",
+        "f15",
+        "f18"
+      ],
+      "train_class_counts": {
+        "low": 834,
+        "medium": 516,
+        "high": 116
+      },
+      "valid_class_counts": {
+        "low": 210,
+        "medium": 131,
+        "high": 25
+      }
+    },
+    {
+      "accuracy": 0.3316062176165803,
+      "balanced_accuracy": 0.28780768345985736,
+      "macro_f1": 0.27186438126919665,
+      "classification_report": {
+        "low": {
+          "precision": 0.6267605633802817,
+          "recall": 0.4238095238095238,
+          "f1-score": 0.5056818181818182,
+          "support": 210.0
+        },
+        "medium": {
+          "precision": 0.22818791946308725,
+          "recall": 0.2222222222222222,
+          "f1-score": 0.2251655629139073,
+          "support": 153.0
+        },
+        "high": {
+          "precision": 0.05263157894736842,
+          "recall": 0.21739130434782608,
+          "f1-score": 0.0847457627118644,
+          "support": 23.0
+        },
+        "accuracy": 0.3316062176165803,
+        "macro avg": {
+          "precision": 0.3025266872635792,
+          "recall": 0.28780768345985736,
+          "f1-score": 0.27186438126919665,
+          "support": 386.0
+        },
+        "weighted avg": {
+          "precision": 0.43456734793653107,
+          "recall": 0.3316062176165803,
+          "f1-score": 0.3694110504828563,
+          "support": 386.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          89,
+          98,
+          23
+        ],
+        [
+          52,
+          34,
+          67
+        ],
+        [
+          1,
+          17,
+          5
+        ]
+      ],
+      "fold": 3,
+      "model": "logistic_regression",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S11",
+        "S12",
+        "S13",
+        "S16",
+        "S17",
+        "S18",
+        "f01",
+        "f03",
+        "f04",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f15",
+        "f16",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S08",
+        "S09",
+        "S10",
+        "S14",
+        "S15",
+        "f02",
+        "f05",
+        "f14"
+      ],
+      "train_class_counts": {
+        "low": 834,
+        "medium": 494,
+        "high": 118
+      },
+      "valid_class_counts": {
+        "low": 210,
+        "medium": 153,
+        "high": 23
+      }
+    },
+    {
+      "accuracy": 0.3527777777777778,
+      "balanced_accuracy": 0.27124494588343306,
+      "macro_f1": 0.26454213931527903,
+      "classification_report": {
+        "low": {
+          "precision": 0.5659340659340659,
+          "recall": 0.47465437788018433,
+          "f1-score": 0.5162907268170426,
+          "support": 217.0
+        },
+        "medium": {
+          "precision": 0.15833333333333333,
+          "recall": 0.16666666666666666,
+          "f1-score": 0.1623931623931624,
+          "support": 114.0
+        },
+        "high": {
+          "precision": 0.08620689655172414,
+          "recall": 0.1724137931034483,
+          "f1-score": 0.11494252873563218,
+          "support": 29.0
+        },
+        "accuracy": 0.3527777777777778,
+        "macro avg": {
+          "precision": 0.27015809860637446,
+          "recall": 0.2712449458834331,
+          "f1-score": 0.26454213931527903,
+          "support": 360.0
+        },
+        "weighted avg": {
+          "precision": 0.39821581196581196,
+          "recall": 0.3527777777777778,
+          "f1-score": 0.37189233768181135,
+          "support": 360.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          103,
+          86,
+          28
+        ],
+        [
+          70,
+          19,
+          25
+        ],
+        [
+          9,
+          15,
+          5
+        ]
+      ],
+      "fold": 4,
+      "model": "logistic_regression",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S03",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S13",
+        "S14",
+        "S15",
+        "S17",
+        "S18",
+        "f01",
+        "f02",
+        "f04",
+        "f05",
+        "f06",
+        "f08",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S04",
+        "S05",
+        "S12",
+        "S16",
+        "f03",
+        "f09",
+        "f16"
+      ],
+      "train_class_counts": {
+        "low": 827,
+        "medium": 533,
+        "high": 112
+      },
+      "valid_class_counts": {
+        "low": 217,
+        "medium": 114,
+        "high": 29
+      }
+    },
+    {
+      "accuracy": 0.5395095367847411,
+      "balanced_accuracy": 0.48995500752169585,
+      "macro_f1": 0.4610198193465351,
+      "classification_report": {
+        "low": {
+          "precision": 0.6826347305389222,
+          "recall": 0.5377358490566038,
+          "f1-score": 0.6015831134564644,
+          "support": 212.0
+        },
+        "medium": {
+          "precision": 0.5873015873015873,
+          "recall": 0.5873015873015873,
+          "f1-score": 0.5873015873015873,
+          "support": 126.0
+        },
+        "high": {
+          "precision": 0.13513513513513514,
+          "recall": 0.3448275862068966,
+          "f1-score": 0.1941747572815534,
+          "support": 29.0
+        },
+        "accuracy": 0.5395095367847411,
+        "macro avg": {
+          "precision": 0.4683571509918815,
+          "recall": 0.4899550075216959,
+          "f1-score": 0.4610198193465351,
+          "support": 367.0
+        },
+        "weighted avg": {
+          "precision": 0.6066416397634071,
+          "recall": 0.5395095367847411,
+          "f1-score": 0.5644868883213502,
+          "support": 367.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          114,
+          43,
+          55
+        ],
+        [
+          43,
+          74,
+          9
+        ],
+        [
+          10,
+          9,
+          10
+        ]
+      ],
+      "fold": 0,
+      "model": "svm_rbf",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S04",
+        "S05",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "f02",
+        "f03",
+        "f04",
+        "f05",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S03",
+        "S06",
+        "S11",
+        "S18",
+        "f01",
+        "f11",
+        "f12"
+      ],
+      "train_class_counts": {
+        "low": 832,
+        "medium": 521,
+        "high": 112
+      },
+      "valid_class_counts": {
+        "low": 212,
+        "medium": 126,
+        "high": 29
+      }
+    },
+    {
+      "accuracy": 0.41076487252124644,
+      "balanced_accuracy": 0.4102981029810298,
+      "macro_f1": 0.3730371953627767,
+      "classification_report": {
+        "low": {
+          "precision": 0.7358490566037735,
+          "recall": 0.4,
+          "f1-score": 0.5182724252491694,
+          "support": 195.0
+        },
+        "medium": {
+          "precision": 0.34868421052631576,
+          "recall": 0.43089430894308944,
+          "f1-score": 0.38545454545454544,
+          "support": 123.0
+        },
+        "high": {
+          "precision": 0.14736842105263157,
+          "recall": 0.4,
+          "f1-score": 0.2153846153846154,
+          "support": 35.0
+        },
+        "accuracy": 0.41076487252124644,
+        "macro avg": {
+          "precision": 0.410633896060907,
+          "recall": 0.4102981029810298,
+          "f1-score": 0.3730371953627767,
+          "support": 353.0
+        },
+        "weighted avg": {
+          "precision": 0.5425966534541495,
+          "recall": 0.41076487252124644,
+          "f1-score": 0.4419617381103645,
+          "support": 353.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          78,
+          93,
+          24
+        ],
+        [
+          13,
+          53,
+          57
+        ],
+        [
+          15,
+          6,
+          14
+        ]
+      ],
+      "fold": 1,
+      "model": "svm_rbf",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S14",
+        "S15",
+        "S16",
+        "S18",
+        "f01",
+        "f02",
+        "f03",
+        "f05",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f14",
+        "f15",
+        "f16",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S02",
+        "S07",
+        "S13",
+        "S17",
+        "f04",
+        "f13",
+        "f17"
+      ],
+      "train_class_counts": {
+        "low": 849,
+        "medium": 524,
+        "high": 106
+      },
+      "valid_class_counts": {
+        "low": 195,
+        "medium": 123,
+        "high": 35
+      }
+    },
+    {
+      "accuracy": 0.5136612021857924,
+      "balanced_accuracy": 0.36332485156912636,
+      "macro_f1": 0.35407081995339845,
+      "classification_report": {
+        "low": {
+          "precision": 0.5992217898832685,
+          "recall": 0.7333333333333333,
+          "f1-score": 0.6595289079229122,
+          "support": 210.0
+        },
+        "medium": {
+          "precision": 0.4626865671641791,
+          "recall": 0.2366412213740458,
+          "f1-score": 0.31313131313131315,
+          "support": 131.0
+        },
+        "high": {
+          "precision": 0.07142857142857142,
+          "recall": 0.12,
+          "f1-score": 0.08955223880597014,
+          "support": 25.0
+        },
+        "accuracy": 0.5136612021857924,
+        "macro avg": {
+          "precision": 0.37777897615867295,
+          "recall": 0.3633248515691263,
+          "f1-score": 0.35407081995339845,
+          "support": 366.0
+        },
+        "weighted avg": {
+          "precision": 0.514301176119421,
+          "recall": 0.5136612021857924,
+          "f1-score": 0.49661223676000776,
+          "support": 366.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          154,
+          28,
+          28
+        ],
+        [
+          89,
+          31,
+          11
+        ],
+        [
+          14,
+          8,
+          3
+        ]
+      ],
+      "fold": 2,
+      "model": "svm_rbf",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "f01",
+        "f02",
+        "f03",
+        "f04",
+        "f05",
+        "f09",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f16",
+        "f17"
+      ],
+      "valid_subjects": [
+        "S01",
+        "f06",
+        "f08",
+        "f10",
+        "f15",
+        "f18"
+      ],
+      "train_class_counts": {
+        "low": 834,
+        "medium": 516,
+        "high": 116
+      },
+      "valid_class_counts": {
+        "low": 210,
+        "medium": 131,
+        "high": 25
+      }
+    },
+    {
+      "accuracy": 0.3549222797927461,
+      "balanced_accuracy": 0.43340911243724545,
+      "macro_f1": 0.3383694626549259,
+      "classification_report": {
+        "low": {
+          "precision": 0.4772727272727273,
+          "recall": 0.5,
+          "f1-score": 0.4883720930232558,
+          "support": 210.0
+        },
+        "medium": {
+          "precision": 0.14545454545454545,
+          "recall": 0.10457516339869281,
+          "f1-score": 0.12167300380228137,
+          "support": 153.0
+        },
+        "high": {
+          "precision": 0.2857142857142857,
+          "recall": 0.6956521739130435,
+          "f1-score": 0.4050632911392405,
+          "support": 23.0
+        },
+        "accuracy": 0.3549222797927461,
+        "macro avg": {
+          "precision": 0.3028138528138528,
+          "recall": 0.43340911243724545,
+          "f1-score": 0.3383694626549259,
+          "support": 386.0
+        },
+        "weighted avg": {
+          "precision": 0.33433483614830767,
+          "recall": 0.3549222797927461,
+          "f1-score": 0.33805845806434015,
+          "support": 386.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          105,
+          90,
+          15
+        ],
+        [
+          112,
+          16,
+          25
+        ],
+        [
+          3,
+          4,
+          16
+        ]
+      ],
+      "fold": 3,
+      "model": "svm_rbf",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S11",
+        "S12",
+        "S13",
+        "S16",
+        "S17",
+        "S18",
+        "f01",
+        "f03",
+        "f04",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f15",
+        "f16",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S08",
+        "S09",
+        "S10",
+        "S14",
+        "S15",
+        "f02",
+        "f05",
+        "f14"
+      ],
+      "train_class_counts": {
+        "low": 834,
+        "medium": 494,
+        "high": 118
+      },
+      "valid_class_counts": {
+        "low": 210,
+        "medium": 153,
+        "high": 23
+      }
+    },
+    {
+      "accuracy": 0.4888888888888889,
+      "balanced_accuracy": 0.3025175099409629,
+      "macro_f1": 0.2911218449128285,
+      "classification_report": {
+        "low": {
+          "precision": 0.5867158671586716,
+          "recall": 0.7327188940092166,
+          "f1-score": 0.6516393442622951,
+          "support": 217.0
+        },
+        "medium": {
+          "precision": 0.2962962962962963,
+          "recall": 0.14035087719298245,
+          "f1-score": 0.19047619047619047,
+          "support": 114.0
+        },
+        "high": {
+          "precision": 0.02857142857142857,
+          "recall": 0.034482758620689655,
+          "f1-score": 0.03125,
+          "support": 29.0
+        },
+        "accuracy": 0.4888888888888889,
+        "macro avg": {
+          "precision": 0.3038611973421322,
+          "recall": 0.3025175099409629,
+          "f1-score": 0.2911218449128285,
+          "support": 360.0
+        },
+        "weighted avg": {
+          "precision": 0.44978803438828036,
+          "recall": 0.4888888888888889,
+          "f1-score": 0.455628537275566,
+          "support": 360.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          159,
+          31,
+          27
+        ],
+        [
+          91,
+          16,
+          7
+        ],
+        [
+          21,
+          7,
+          1
+        ]
+      ],
+      "fold": 4,
+      "model": "svm_rbf",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S03",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S13",
+        "S14",
+        "S15",
+        "S17",
+        "S18",
+        "f01",
+        "f02",
+        "f04",
+        "f05",
+        "f06",
+        "f08",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S04",
+        "S05",
+        "S12",
+        "S16",
+        "f03",
+        "f09",
+        "f16"
+      ],
+      "train_class_counts": {
+        "low": 827,
+        "medium": 533,
+        "high": 112
+      },
+      "valid_class_counts": {
+        "low": 217,
+        "medium": 114,
+        "high": 29
+      }
+    },
+    {
+      "accuracy": 0.5858310626702997,
+      "balanced_accuracy": 0.41531895777178796,
+      "macro_f1": 0.4002577556844334,
+      "classification_report": {
+        "low": {
+          "precision": 0.6682242990654206,
+          "recall": 0.6745283018867925,
+          "f1-score": 0.6713615023474179,
+          "support": 212.0
+        },
+        "medium": {
+          "precision": 0.4931506849315068,
+          "recall": 0.5714285714285714,
+          "f1-score": 0.5294117647058824,
+          "support": 126.0
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 29.0
+        },
+        "accuracy": 0.5858310626702997,
+        "macro avg": {
+          "precision": 0.3871249946656425,
+          "recall": 0.41531895777178796,
+          "f1-score": 0.4002577556844334,
+          "support": 367.0
+        },
+        "weighted avg": {
+          "precision": 0.5553148166300791,
+          "recall": 0.5858310626702997,
+          "f1-score": 0.5695763510915361,
+          "support": 367.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          143,
+          64,
+          5
+        ],
+        [
+          52,
+          72,
+          2
+        ],
+        [
+          19,
+          10,
+          0
+        ]
+      ],
+      "fold": 0,
+      "model": "random_forest",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S04",
+        "S05",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "f02",
+        "f03",
+        "f04",
+        "f05",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S03",
+        "S06",
+        "S11",
+        "S18",
+        "f01",
+        "f11",
+        "f12"
+      ],
+      "train_class_counts": {
+        "low": 832,
+        "medium": 521,
+        "high": 112
+      },
+      "valid_class_counts": {
+        "low": 212,
+        "medium": 126,
+        "high": 29
+      }
+    },
+    {
+      "accuracy": 0.47592067988668557,
+      "balanced_accuracy": 0.3502188868042526,
+      "macro_f1": 0.33101851851851855,
+      "classification_report": {
+        "low": {
+          "precision": 0.5737704918032787,
+          "recall": 0.5384615384615384,
+          "f1-score": 0.5555555555555556,
+          "support": 195.0
+        },
+        "medium": {
+          "precision": 0.38181818181818183,
+          "recall": 0.5121951219512195,
+          "f1-score": 0.4375,
+          "support": 123.0
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 35.0
+        },
+        "accuracy": 0.47592067988668557,
+        "macro avg": {
+          "precision": 0.31852955787382015,
+          "recall": 0.3502188868042526,
+          "f1-score": 0.33101851851851855,
+          "support": 353.0
+        },
+        "weighted avg": {
+          "precision": 0.44999683361267906,
+          "recall": 0.47592067988668557,
+          "f1-score": 0.45933663833805477,
+          "support": 353.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          105,
+          90,
+          0
+        ],
+        [
+          55,
+          63,
+          5
+        ],
+        [
+          23,
+          12,
+          0
+        ]
+      ],
+      "fold": 1,
+      "model": "random_forest",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S14",
+        "S15",
+        "S16",
+        "S18",
+        "f01",
+        "f02",
+        "f03",
+        "f05",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f14",
+        "f15",
+        "f16",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S02",
+        "S07",
+        "S13",
+        "S17",
+        "f04",
+        "f13",
+        "f17"
+      ],
+      "train_class_counts": {
+        "low": 849,
+        "medium": 524,
+        "high": 106
+      },
+      "valid_class_counts": {
+        "low": 195,
+        "medium": 123,
+        "high": 35
+      }
+    },
+    {
+      "accuracy": 0.5956284153005464,
+      "balanced_accuracy": 0.43130498000727013,
+      "macro_f1": 0.4462121212121212,
+      "classification_report": {
+        "low": {
+          "precision": 0.6444444444444445,
+          "recall": 0.8285714285714286,
+          "f1-score": 0.725,
+          "support": 210.0
+        },
+        "medium": {
+          "precision": 0.449438202247191,
+          "recall": 0.3053435114503817,
+          "f1-score": 0.36363636363636365,
+          "support": 131.0
+        },
+        "high": {
+          "precision": 0.5714285714285714,
+          "recall": 0.16,
+          "f1-score": 0.25,
+          "support": 25.0
+        },
+        "accuracy": 0.5956284153005464,
+        "macro avg": {
+          "precision": 0.5551037393734023,
+          "recall": 0.4313049800072701,
+          "f1-score": 0.4462121212121212,
+          "support": 366.0
+        },
+        "weighted avg": {
+          "precision": 0.5696597052279498,
+          "recall": 0.5956284153005464,
+          "f1-score": 0.5632141082960754,
+          "support": 366.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          174,
+          33,
+          3
+        ],
+        [
+          91,
+          40,
+          0
+        ],
+        [
+          5,
+          16,
+          4
+        ]
+      ],
+      "fold": 2,
+      "model": "random_forest",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "f01",
+        "f02",
+        "f03",
+        "f04",
+        "f05",
+        "f09",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f16",
+        "f17"
+      ],
+      "valid_subjects": [
+        "S01",
+        "f06",
+        "f08",
+        "f10",
+        "f15",
+        "f18"
+      ],
+      "train_class_counts": {
+        "low": 834,
+        "medium": 516,
+        "high": 116
+      },
+      "valid_class_counts": {
+        "low": 210,
+        "medium": 131,
+        "high": 25
+      }
+    },
+    {
+      "accuracy": 0.3471502590673575,
+      "balanced_accuracy": 0.23388273183669603,
+      "macro_f1": 0.22476496944480984,
+      "classification_report": {
+        "low": {
+          "precision": 0.483739837398374,
+          "recall": 0.5666666666666667,
+          "f1-score": 0.5219298245614035,
+          "support": 210.0
+        },
+        "medium": {
+          "precision": 0.11290322580645161,
+          "recall": 0.0915032679738562,
+          "f1-score": 0.10108303249097472,
+          "support": 153.0
+        },
+        "high": {
+          "precision": 0.0625,
+          "recall": 0.043478260869565216,
+          "f1-score": 0.05128205128205128,
+          "support": 23.0
+        },
+        "accuracy": 0.3471502590673575,
+        "macro avg": {
+          "precision": 0.21971435440160855,
+          "recall": 0.23388273183669603,
+          "f1-score": 0.22476496944480984,
+          "support": 386.0
+        },
+        "weighted avg": {
+          "precision": 0.31165041295866747,
+          "recall": 0.3471502590673575,
+          "f1-score": 0.3270737158251322,
+          "support": 386.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          119,
+          91,
+          0
+        ],
+        [
+          124,
+          14,
+          15
+        ],
+        [
+          3,
+          19,
+          1
+        ]
+      ],
+      "fold": 3,
+      "model": "random_forest",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S11",
+        "S12",
+        "S13",
+        "S16",
+        "S17",
+        "S18",
+        "f01",
+        "f03",
+        "f04",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f15",
+        "f16",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S08",
+        "S09",
+        "S10",
+        "S14",
+        "S15",
+        "f02",
+        "f05",
+        "f14"
+      ],
+      "train_class_counts": {
+        "low": 834,
+        "medium": 494,
+        "high": 118
+      },
+      "valid_class_counts": {
+        "low": 210,
+        "medium": 153,
+        "high": 23
+      }
+    },
+    {
+      "accuracy": 0.5194444444444445,
+      "balanced_accuracy": 0.3150079499824831,
+      "macro_f1": 0.29486215807973426,
+      "classification_report": {
+        "low": {
+          "precision": 0.594306049822064,
+          "recall": 0.7695852534562212,
+          "f1-score": 0.6706827309236948,
+          "support": 217.0
+        },
+        "medium": {
+          "precision": 0.273972602739726,
+          "recall": 0.17543859649122806,
+          "f1-score": 0.21390374331550802,
+          "support": 114.0
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 29.0
+        },
+        "accuracy": 0.5194444444444445,
+        "macro avg": {
+          "precision": 0.28942621752059666,
+          "recall": 0.3150079499824831,
+          "f1-score": 0.29486215807973426,
+          "support": 360.0
+        },
+        "weighted avg": {
+          "precision": 0.4449924708992129,
+          "recall": 0.5194444444444445,
+          "f1-score": 0.47200883152336015,
+          "support": 360.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          167,
+          47,
+          3
+        ],
+        [
+          91,
+          20,
+          3
+        ],
+        [
+          23,
+          6,
+          0
+        ]
+      ],
+      "fold": 4,
+      "model": "random_forest",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S03",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S13",
+        "S14",
+        "S15",
+        "S17",
+        "S18",
+        "f01",
+        "f02",
+        "f04",
+        "f05",
+        "f06",
+        "f08",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S04",
+        "S05",
+        "S12",
+        "S16",
+        "f03",
+        "f09",
+        "f16"
+      ],
+      "train_class_counts": {
+        "low": 827,
+        "medium": 533,
+        "high": 112
+      },
+      "valid_class_counts": {
+        "low": 217,
+        "medium": 114,
+        "high": 29
+      }
+    },
+    {
+      "accuracy": 0.5313351498637602,
+      "balanced_accuracy": 0.37314066087650993,
+      "macro_f1": 0.3612738882606262,
+      "classification_report": {
+        "low": {
+          "precision": 0.6683417085427136,
+          "recall": 0.6273584905660378,
+          "f1-score": 0.6472019464720195,
+          "support": 212.0
+        },
+        "medium": {
+          "precision": 0.3924050632911392,
+          "recall": 0.49206349206349204,
+          "f1-score": 0.43661971830985913,
+          "support": 126.0
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 29.0
+        },
+        "accuracy": 0.5313351498637602,
+        "macro avg": {
+          "precision": 0.35358225727795095,
+          "recall": 0.37314066087650993,
+          "f1-score": 0.3612738882606262,
+          "support": 367.0
+        },
+        "weighted avg": {
+          "precision": 0.5207942239393428,
+          "recall": 0.5313351498637602,
+          "f1-score": 0.5237626625588838,
+          "support": 367.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          133,
+          78,
+          1
+        ],
+        [
+          55,
+          62,
+          9
+        ],
+        [
+          11,
+          18,
+          0
+        ]
+      ],
+      "fold": 0,
+      "model": "gradient_boosting",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S04",
+        "S05",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "f02",
+        "f03",
+        "f04",
+        "f05",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S03",
+        "S06",
+        "S11",
+        "S18",
+        "f01",
+        "f11",
+        "f12"
+      ],
+      "train_class_counts": {
+        "low": 832,
+        "medium": 521,
+        "high": 112
+      },
+      "valid_class_counts": {
+        "low": 212,
+        "medium": 126,
+        "high": 29
+      }
+    },
+    {
+      "accuracy": 0.603399433427762,
+      "balanced_accuracy": 0.42414008755472166,
+      "macro_f1": 0.421062572798724,
+      "classification_report": {
+        "low": {
+          "precision": 0.7149532710280374,
+          "recall": 0.7846153846153846,
+          "f1-score": 0.7481662591687042,
+          "support": 195.0
+        },
+        "medium": {
+          "precision": 0.5454545454545454,
+          "recall": 0.4878048780487805,
+          "f1-score": 0.5150214592274678,
+          "support": 123.0
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 35.0
+        },
+        "accuracy": 0.603399433427762,
+        "macro avg": {
+          "precision": 0.4201359388275276,
+          "recall": 0.42414008755472166,
+          "f1-score": 0.421062572798724,
+          "support": 353.0
+        },
+        "weighted avg": {
+          "precision": 0.5850050904854854,
+          "recall": 0.603399433427762,
+          "f1-score": 0.5927480453905832,
+          "support": 353.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          153,
+          38,
+          4
+        ],
+        [
+          38,
+          60,
+          25
+        ],
+        [
+          23,
+          12,
+          0
+        ]
+      ],
+      "fold": 1,
+      "model": "gradient_boosting",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S14",
+        "S15",
+        "S16",
+        "S18",
+        "f01",
+        "f02",
+        "f03",
+        "f05",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f14",
+        "f15",
+        "f16",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S02",
+        "S07",
+        "S13",
+        "S17",
+        "f04",
+        "f13",
+        "f17"
+      ],
+      "train_class_counts": {
+        "low": 849,
+        "medium": 524,
+        "high": 106
+      },
+      "valid_class_counts": {
+        "low": 195,
+        "medium": 123,
+        "high": 35
+      }
+    },
+    {
+      "accuracy": 0.5245901639344263,
+      "balanced_accuracy": 0.40804313582939544,
+      "macro_f1": 0.43335828749362587,
+      "classification_report": {
+        "low": {
+          "precision": 0.5821428571428572,
+          "recall": 0.7761904761904762,
+          "f1-score": 0.6653061224489796,
+          "support": 210.0
+        },
+        "medium": {
+          "precision": 0.28205128205128205,
+          "recall": 0.16793893129770993,
+          "f1-score": 0.21052631578947367,
+          "support": 131.0
+        },
+        "high": {
+          "precision": 0.875,
+          "recall": 0.28,
+          "f1-score": 0.42424242424242425,
+          "support": 25.0
+        },
+        "accuracy": 0.5245901639344263,
+        "macro avg": {
+          "precision": 0.5797313797313798,
+          "recall": 0.4080431358293954,
+          "f1-score": 0.43335828749362587,
+          "support": 366.0
+        },
+        "weighted avg": {
+          "precision": 0.49473693428611465,
+          "recall": 0.5245901639344263,
+          "f1-score": 0.48606364395838075,
+          "support": 366.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          163,
+          47,
+          0
+        ],
+        [
+          108,
+          22,
+          1
+        ],
+        [
+          9,
+          9,
+          7
+        ]
+      ],
+      "fold": 2,
+      "model": "gradient_boosting",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "f01",
+        "f02",
+        "f03",
+        "f04",
+        "f05",
+        "f09",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f16",
+        "f17"
+      ],
+      "valid_subjects": [
+        "S01",
+        "f06",
+        "f08",
+        "f10",
+        "f15",
+        "f18"
+      ],
+      "train_class_counts": {
+        "low": 834,
+        "medium": 516,
+        "high": 116
+      },
+      "valid_class_counts": {
+        "low": 210,
+        "medium": 131,
+        "high": 25
+      }
+    },
+    {
+      "accuracy": 0.37823834196891193,
+      "balanced_accuracy": 0.2477124183006536,
+      "macro_f1": 0.24016116602272666,
+      "classification_report": {
+        "low": {
+          "precision": 0.5042372881355932,
+          "recall": 0.5666666666666667,
+          "f1-score": 0.5336322869955157,
+          "support": 210.0
+        },
+        "medium": {
+          "precision": 0.19852941176470587,
+          "recall": 0.17647058823529413,
+          "f1-score": 0.18685121107266436,
+          "support": 153.0
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 23.0
+        },
+        "accuracy": 0.37823834196891193,
+        "macro avg": {
+          "precision": 0.23425556663343303,
+          "recall": 0.2477124183006536,
+          "f1-score": 0.24016116602272666,
+          "support": 386.0
+        },
+        "weighted avg": {
+          "precision": 0.35301769561780977,
+          "recall": 0.37823834196891193,
+          "f1-score": 0.3643808693346527,
+          "support": 386.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          119,
+          91,
+          0
+        ],
+        [
+          112,
+          27,
+          14
+        ],
+        [
+          5,
+          18,
+          0
+        ]
+      ],
+      "fold": 3,
+      "model": "gradient_boosting",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S11",
+        "S12",
+        "S13",
+        "S16",
+        "S17",
+        "S18",
+        "f01",
+        "f03",
+        "f04",
+        "f06",
+        "f08",
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f15",
+        "f16",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S08",
+        "S09",
+        "S10",
+        "S14",
+        "S15",
+        "f02",
+        "f05",
+        "f14"
+      ],
+      "train_class_counts": {
+        "low": 834,
+        "medium": 494,
+        "high": 118
+      },
+      "valid_class_counts": {
+        "low": 210,
+        "medium": 153,
+        "high": 23
+      }
+    },
+    {
+      "accuracy": 0.48055555555555557,
+      "balanced_accuracy": 0.30321772172366396,
+      "macro_f1": 0.2904255319148936,
+      "classification_report": {
+        "low": {
+          "precision": 0.5770750988142292,
+          "recall": 0.6728110599078341,
+          "f1-score": 0.6212765957446809,
+          "support": 217.0
+        },
+        "medium": {
+          "precision": 0.2647058823529412,
+          "recall": 0.23684210526315788,
+          "f1-score": 0.25,
+          "support": 114.0
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 29.0
+        },
+        "accuracy": 0.48055555555555557,
+        "macro avg": {
+          "precision": 0.2805936603890568,
+          "recall": 0.30321772172366396,
+          "f1-score": 0.2904255319148936,
+          "support": 360.0
+        },
+        "weighted avg": {
+          "precision": 0.4316715750858974,
+          "recall": 0.48055555555555557,
+          "f1-score": 0.4536583924349882,
+          "support": 360.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          146,
+          70,
+          1
+        ],
+        [
+          83,
+          27,
+          4
+        ],
+        [
+          24,
+          5,
+          0
+        ]
+      ],
+      "fold": 4,
+      "model": "gradient_boosting",
+      "binning": {
+        "mode": "fixed",
+        "edges": [
+          3.0,
+          6.0
+        ]
+      },
+      "train_subjects": [
+        "S01",
+        "S02",
+        "S03",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S13",
+        "S14",
+        "S15",
+        "S17",
+        "S18",
+        "f01",
+        "f02",
+        "f04",
+        "f05",
+        "f06",
+        "f08",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f17",
+        "f18"
+      ],
+      "valid_subjects": [
+        "S04",
+        "S05",
+        "S12",
+        "S16",
+        "f03",
+        "f09",
+        "f16"
+      ],
+      "train_class_counts": {
+        "low": 827,
+        "medium": 533,
+        "high": 112
+      },
+      "valid_class_counts": {
+        "low": 217,
+        "medium": 114,
+        "high": 29
+      }
+    }
+  ],
+  "final_binning": {
+    "mode": "fixed",
+    "edges": [
+      3.0,
+      6.0
+    ]
+  }
+}

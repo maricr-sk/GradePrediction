@@ -64,7 +64,7 @@ def _series_stats(prefix: str, values: np.ndarray) -> dict[str, float]:
     }
 
 
-def _eda_trend_features(values: np.ndarray, sampling_rate: float | None, prefix: str = "eda_trend") -> dict[str, float]:
+def _trendline_features(values: np.ndarray, sampling_rate: float | None, prefix: str = "eda_trend") -> dict[str, float]:
     values = _fill_missing(values)
     if values.size == 0 or np.all(np.isnan(values)):
         return {
@@ -121,7 +121,7 @@ def _features_for_signal(signal_data: Signal, start_seconds: float, end_seconds:
     if signal_data.name == "EDA":
         values = _safe_filter(values, signal_data.sampling_rate, 1.9, "low")
         features.update(_series_stats("eda", values))
-        features.update(_eda_trend_features(values, signal_data.sampling_rate))
+        features.update(_trendline_features(values, signal_data.sampling_rate))
     elif signal_data.name == "BVP":
         features.update(_series_stats("bvp", _safe_filter(values, signal_data.sampling_rate, 0.5, "high")))
     elif signal_data.name == "HR":
@@ -131,17 +131,81 @@ def _features_for_signal(signal_data: Signal, start_seconds: float, end_seconds:
     return features
 
 
-def _paper_eda_trend_features_for_segment(segment: LabeledSegment) -> dict[str, float]:
-    if "EDA" in segment.dropped_signals:
+def _single_column_segment_trend(
+    segment: LabeledSegment,
+    signal_name: str,
+    column_name: str,
+    feature_prefix: str,
+    highpass_cutoff: float | None = None,
+    lowpass_cutoff: float | None = None,
+    absolute_values: bool = False,
+) -> dict[str, float]:
+    if signal_name in segment.dropped_signals:
         return {}
-    eda_signal = segment.session.signals.get("EDA")
-    if eda_signal is None:
+    signal_data = segment.session.signals.get(signal_name)
+    if signal_data is None:
         return {}
-    window = _signal_values_for_window(eda_signal, segment.start_seconds, segment.end_seconds)
-    column = window.columns[0] if not window.empty else None
+    window = _signal_values_for_window(signal_data, segment.start_seconds, segment.end_seconds)
+    column = column_name if column_name in window else None
     values = window[column].to_numpy(dtype=float) if column else np.array([])
-    values = _safe_filter(values, eda_signal.sampling_rate, 1.9, "low")
-    return _eda_trend_features(values, eda_signal.sampling_rate, prefix="eda_paper_trend")
+    if highpass_cutoff is not None:
+        values = _safe_filter(values, signal_data.sampling_rate, highpass_cutoff, "high")
+    if lowpass_cutoff is not None:
+        values = _safe_filter(values, signal_data.sampling_rate, lowpass_cutoff, "low")
+    if absolute_values:
+        values = np.abs(values)
+    return _trendline_features(values, signal_data.sampling_rate, prefix=feature_prefix)
+
+
+def _acc_movement_segment_trend(segment: LabeledSegment) -> dict[str, float]:
+    if "ACC" in segment.dropped_signals:
+        return {}
+    acc_signal = segment.session.signals.get("ACC")
+    if acc_signal is None:
+        return {}
+    window = _signal_values_for_window(acc_signal, segment.start_seconds, segment.end_seconds)
+    if not {"acc_x", "acc_y", "acc_z"}.issubset(window.columns):
+        return {}
+    axes = [
+        _safe_filter(window[column].to_numpy(dtype=float), acc_signal.sampling_rate, 0.5, "high")
+        for column in ["acc_x", "acc_y", "acc_z"]
+    ]
+    movement = np.sqrt((np.vstack(axes).T**2).sum(axis=1))
+    return _trendline_features(movement, acc_signal.sampling_rate, prefix="acc_movement_paper_trend")
+
+
+def _paper_trend_features_for_segment(segment: LabeledSegment) -> dict[str, float]:
+    features: dict[str, float] = {}
+    features.update(
+        _single_column_segment_trend(
+            segment,
+            signal_name="EDA",
+            column_name="eda",
+            feature_prefix="eda_paper_trend",
+            lowpass_cutoff=1.9,
+        )
+    )
+    features.update(
+        _single_column_segment_trend(segment, signal_name="HR", column_name="hr", feature_prefix="hr_paper_trend")
+    )
+    features.update(
+        _single_column_segment_trend(segment, signal_name="TEMP", column_name="temp", feature_prefix="temp_paper_trend")
+    )
+    features.update(
+        _single_column_segment_trend(segment, signal_name="IBI", column_name="ibi_duration", feature_prefix="ibi_paper_trend")
+    )
+    features.update(
+        _single_column_segment_trend(
+            segment,
+            signal_name="BVP",
+            column_name="bvp",
+            feature_prefix="bvp_amplitude_paper_trend",
+            highpass_cutoff=0.5,
+            absolute_values=True,
+        )
+    )
+    features.update(_acc_movement_segment_trend(segment))
+    return features
 
 
 def _window_bounds(start_seconds: float, end_seconds: float, window_seconds: float, overlap: float) -> list[tuple[float, float]]:
@@ -164,7 +228,7 @@ def _window_bounds(start_seconds: float, end_seconds: float, window_seconds: flo
 def features_for_segment(segment: LabeledSegment, window_seconds: float, overlap: float) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     rows: list[dict[str, object]] = []
     report_rows: list[dict[str, object]] = []
-    paper_eda_trend_features = _paper_eda_trend_features_for_segment(segment)
+    paper_trend_features = _paper_trend_features_for_segment(segment)
     for window_index, (start_seconds, end_seconds) in enumerate(
         _window_bounds(segment.start_seconds, segment.end_seconds, window_seconds, overlap)
     ):
@@ -177,7 +241,7 @@ def features_for_segment(segment: LabeledSegment, window_seconds: float, overlap
             "window_end_seconds": end_seconds,
             "stress_score": segment.stress_score,
         }
-        row.update(paper_eda_trend_features)
+        row.update(paper_trend_features)
         for signal_name, signal_data in segment.session.signals.items():
             if signal_name in segment.dropped_signals:
                 report_rows.append(
