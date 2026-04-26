@@ -21,6 +21,10 @@ BASELINE_NORMALIZED_COLUMNS = [
 EDA_MOTION_SUBWINDOW_SECONDS = 5.0
 EDA_MOTION_CUTOFF_MAD = 1.5
 EDA_MIN_CLEAN_FRACTION = 0.25
+EDA_TONIC_CUTOFF_HZ = 0.05
+EDA_MIN_PEAK_PROMINENCE = 0.01
+EDA_RISE_LOOKBACK_SECONDS = 10.0
+EDA_NUMERIC_ZERO = 1e-9
 
 
 def _fill_missing(values: np.ndarray) -> np.ndarray:
@@ -247,8 +251,68 @@ def _low_motion_eda_values(
 def _eda_features_from_values(values: np.ndarray, sampling_rate: float | None) -> dict[str, float]:
     values = _safe_filter(values, sampling_rate, 1.9, "low")
     features = _series_stats("eda", values)
+    features.update(_eda_scr_features(values, sampling_rate))
     features.update(_trendline_features(values, sampling_rate))
     return features
+
+
+def _eda_scr_features(values: np.ndarray, sampling_rate: float | None) -> dict[str, float]:
+    values = _fill_missing(values)
+    empty_features = {
+        "eda_peak_count": np.nan,
+        "eda_peak_rate": np.nan,
+        "eda_peak_amplitude_mean": np.nan,
+        "eda_slope_max": np.nan,
+        "eda_rise_time_proxy": np.nan,
+        "eda_auc": np.nan,
+    }
+    if values.size == 0 or np.all(np.isnan(values)):
+        return empty_features
+
+    sample_rate = float(sampling_rate) if sampling_rate is not None and sampling_rate > 0 else None
+    seconds_per_sample = 1.0 / sample_rate if sample_rate else 1.0
+    duration_seconds = values.size * seconds_per_sample
+    if duration_seconds <= 0:
+        return empty_features
+
+    tonic = _safe_filter(values, sample_rate, EDA_TONIC_CUTOFF_HZ, "low") if sample_rate else np.full_like(values, np.nanmean(values))
+    phasic = values - tonic
+    positive_phasic = np.clip(phasic, a_min=0.0, a_max=None)
+    slope = np.diff(values) / seconds_per_sample if values.size > 1 else np.array([])
+
+    finite_phasic = phasic[np.isfinite(phasic)]
+    if finite_phasic.size == 0:
+        return empty_features
+    phasic_mad = float(np.median(np.abs(finite_phasic - np.median(finite_phasic))))
+    prominence = max(EDA_MIN_PEAK_PROMINENCE, 1.4826 * phasic_mad)
+    distance = max(1, int(round(sample_rate))) if sample_rate else 1
+    peaks, peak_properties = signal.find_peaks(positive_phasic, prominence=prominence, distance=distance)
+
+    peak_count = int(len(peaks))
+    peak_rate = peak_count / (duration_seconds / 60.0)
+    peak_prominences = peak_properties.get("prominences", np.array([], dtype=float))
+    peak_amplitude_mean = float(np.mean(peak_prominences)) if peak_prominences.size else np.nan
+
+    rise_times: list[float] = []
+    rise_lookback_samples = max(1, int(round(EDA_RISE_LOOKBACK_SECONDS * sample_rate))) if sample_rate else values.size
+    for peak in peaks:
+        if peak <= 0:
+            continue
+        local_start = max(0, int(peak) - rise_lookback_samples)
+        local_pre_peak = positive_phasic[local_start : int(peak) + 1]
+        trough = local_start + int(np.argmin(local_pre_peak))
+        rise_times.append(float((peak - trough) * seconds_per_sample))
+
+    slope_max = float(np.max(slope)) if slope.size else 0.0
+    auc = float(np.trapezoid(positive_phasic, dx=seconds_per_sample))
+    return {
+        "eda_peak_count": float(peak_count),
+        "eda_peak_rate": float(peak_rate),
+        "eda_peak_amplitude_mean": peak_amplitude_mean,
+        "eda_slope_max": 0.0 if abs(slope_max) < EDA_NUMERIC_ZERO else slope_max,
+        "eda_rise_time_proxy": float(np.mean(rise_times)) if rise_times else np.nan,
+        "eda_auc": 0.0 if abs(auc) < EDA_NUMERIC_ZERO else auc,
+    }
 
 
 def _trendline_features(values: np.ndarray, sampling_rate: float | None, prefix: str = "eda_trend") -> dict[str, float]:
