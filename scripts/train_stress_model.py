@@ -26,6 +26,12 @@ def parse_args() -> argparse.Namespace:
         default="classifier",
         help="Train direct stress-bin classifiers or predict numeric stress scores before optional binning.",
     )
+    parser.add_argument(
+        "--cv-mode",
+        choices=["subject_grouped", "random_window"],
+        default="subject_grouped",
+        help="Use subject-grouped CV or paper-style random window-level CV.",
+    )
     parser.add_argument("--binning", choices=["fixed", "quantile"], default="fixed")
     parser.add_argument("--window-seconds", type=float, default=60.0)
     parser.add_argument("--overlap", type=float, default=0.5)
@@ -119,6 +125,7 @@ def main() -> None:
             selection_percentiles=args.selection_percentiles,
             pca_variances=args.pca_variances,
             feature_metadata=feature_metadata,
+            cv_mode=args.cv_mode,
             random_state=args.random_state,
         )
         best = metrics["best_model"]
@@ -137,6 +144,7 @@ def main() -> None:
             selection_percentiles=args.selection_percentiles,
             pca_variances=args.pca_variances,
             feature_metadata=feature_metadata,
+            cv_mode=args.cv_mode,
             random_state=args.random_state,
         )
         continuous = metrics["best_continuous_model"]

@@ -30,7 +30,7 @@ from sklearn.metrics import (
     mean_absolute_error,
     mean_squared_error,
 )
-from sklearn.model_selection import GroupKFold, StratifiedGroupKFold
+from sklearn.model_selection import GroupKFold, KFold, StratifiedGroupKFold, StratifiedKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC, SVR
@@ -290,7 +290,23 @@ def _maybe_add_smote(pipeline: Pipeline, use_smote: bool, y_train: pd.Series, ra
     return ImbPipeline(steps)
 
 
-def _splitter(features: pd.DataFrame, y_for_split: pd.Series, random_state: int):
+def _splitter(
+    features: pd.DataFrame,
+    y_for_split: pd.Series,
+    random_state: int,
+    cv_mode: str = "subject_grouped",
+):
+    if cv_mode == "random_window":
+        n_splits = min(5, len(features))
+        min_class = y_for_split.value_counts().min()
+        if n_splits >= 2 and min_class >= n_splits:
+            splitter = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
+            return splitter.split(features, y_for_split)
+        splitter = KFold(n_splits=max(2, n_splits), shuffle=True, random_state=random_state)
+        return splitter.split(features)
+    if cv_mode != "subject_grouped":
+        raise ValueError("--cv-mode must be one of: subject_grouped, random_window.")
+
     groups = features["subject"].astype(str)
     n_groups = groups.nunique()
     n_splits = min(5, n_groups)
@@ -443,6 +459,7 @@ def train_and_evaluate(
     selection_percentiles: list[int] | None = None,
     pca_variances: list[float] | None = None,
     feature_metadata: dict[str, Any] | None = None,
+    cv_mode: str = "subject_grouped",
     random_state: int = 42,
 ) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -461,13 +478,13 @@ def train_and_evaluate(
     model_results: dict[str, list[dict[str, Any]]] = {name: [] for name in models}
 
     fold_filter_results: list[dict[str, Any]] = []
-    for fold_idx, (train_idx, valid_idx) in enumerate(_splitter(features, y_for_split, random_state)):
+    for fold_idx, (train_idx, valid_idx) in enumerate(_splitter(features, y_for_split, random_state, cv_mode=cv_mode)):
         train_idx = np.asarray(train_idx)
         valid_idx = np.asarray(valid_idx)
         train_subjects = set(features.iloc[train_idx]["subject"])
         valid_subjects = set(features.iloc[valid_idx]["subject"])
         overlap = train_subjects & valid_subjects
-        if overlap:
+        if cv_mode == "subject_grouped" and overlap:
             raise AssertionError(f"Subject leakage across fold {fold_idx}: {sorted(overlap)}")
 
         train_idx, valid_idx, motion_filter_info = _motion_filtered_indices(
@@ -497,9 +514,11 @@ def train_and_evaluate(
                     "binning": bin_info,
                     "train_subjects": sorted(train_subjects),
                     "valid_subjects": sorted(valid_subjects),
+                    "subject_overlap_count": int(len(overlap)),
                     "train_class_counts": y_train.value_counts().to_dict(),
                     "valid_class_counts": y_valid.value_counts().to_dict(),
                     "motion_filter": motion_filter_info,
+                    "cv_mode": cv_mode,
                 }
             )
             model_results[model_name].append(result)
@@ -549,6 +568,7 @@ def train_and_evaluate(
         "motion_filter": final_motion_filter,
         "feature_metadata": feature_metadata or {},
         "feature_mode": feature_mode,
+        "cv_mode": cv_mode,
     }
     joblib.dump(bundle, output_dir / f"stress_model_{binning}.joblib")
 
@@ -557,6 +577,7 @@ def train_and_evaluate(
         "use_smote": use_smote,
         "max_motion_quantile": max_motion_quantile,
         "feature_mode": feature_mode,
+        "cv_mode": cv_mode,
         "selection_percentiles": selection_percentiles or [50, 75],
         "pca_variances": pca_variances or [0.9, 0.95],
         "motion_filter_column": MOTION_FILTER_COLUMN,
@@ -586,6 +607,7 @@ def train_regressors_and_evaluate(
     selection_percentiles: list[int] | None = None,
     pca_variances: list[float] | None = None,
     feature_metadata: dict[str, Any] | None = None,
+    cv_mode: str = "subject_grouped",
     random_state: int = 42,
 ) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -604,13 +626,13 @@ def train_regressors_and_evaluate(
     model_results: dict[str, list[dict[str, Any]]] = {name: [] for name in models}
 
     fold_filter_results: list[dict[str, Any]] = []
-    for fold_idx, (train_idx, valid_idx) in enumerate(_splitter(features, y_for_split, random_state)):
+    for fold_idx, (train_idx, valid_idx) in enumerate(_splitter(features, y_for_split, random_state, cv_mode=cv_mode)):
         train_idx = np.asarray(train_idx)
         valid_idx = np.asarray(valid_idx)
         train_subjects = set(features.iloc[train_idx]["subject"])
         valid_subjects = set(features.iloc[valid_idx]["subject"])
         overlap = train_subjects & valid_subjects
-        if overlap:
+        if cv_mode == "subject_grouped" and overlap:
             raise AssertionError(f"Subject leakage across fold {fold_idx}: {sorted(overlap)}")
 
         train_idx, valid_idx, motion_filter_info = _motion_filtered_indices(
@@ -647,6 +669,7 @@ def train_regressors_and_evaluate(
                 "binning": bin_info,
                 "train_subjects": sorted(train_subjects),
                 "valid_subjects": sorted(valid_subjects),
+                "subject_overlap_count": int(len(overlap)),
                 "train_score_mean": float(y_train_scores.mean()),
                 "valid_score_mean": float(y_valid_scores.mean()),
                 "prediction_mean": float(np.mean(predictions)),
@@ -655,6 +678,7 @@ def train_regressors_and_evaluate(
                 "valid_class_counts": y_valid_bins.value_counts().to_dict(),
                 "predicted_class_counts": prediction_bins.value_counts().to_dict(),
                 "motion_filter": motion_filter_info,
+                "cv_mode": cv_mode,
             }
             model_results[model_name].append(result)
 
@@ -713,6 +737,7 @@ def train_regressors_and_evaluate(
         "motion_filter": final_motion_filter,
         "feature_metadata": feature_metadata or {},
         "feature_mode": feature_mode,
+        "cv_mode": cv_mode,
     }
     joblib.dump(bundle, output_dir / f"stress_regression_model_{binning}.joblib")
 
@@ -721,6 +746,7 @@ def train_regressors_and_evaluate(
         "binning": binning,
         "max_motion_quantile": max_motion_quantile,
         "feature_mode": feature_mode,
+        "cv_mode": cv_mode,
         "selection_percentiles": selection_percentiles or [50, 75],
         "pca_variances": pca_variances or [0.9, 0.95],
         "motion_filter_column": MOTION_FILTER_COLUMN,
