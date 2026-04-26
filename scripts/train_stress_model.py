@@ -38,6 +38,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--selection-percentiles", type=int, nargs="+", default=[50, 75])
     parser.add_argument("--pca-variances", type=float, nargs="+", default=[0.9, 0.95])
+    parser.add_argument(
+        "--baseline-normalize",
+        action="store_true",
+        help="Add per-subject delta/ratio features relative to that subject's Baseline windows.",
+    )
     parser.add_argument("--random-state", type=int, default=42)
     return parser.parse_args()
 
@@ -51,6 +56,7 @@ def main() -> None:
         window_seconds=args.window_seconds,
         overlap=args.overlap,
         full_signal_model=True,
+        baseline_normalize=args.baseline_normalize,
     )
     if features.empty:
         raise SystemExit("No features were produced. Check input paths and tag mappings.")

@@ -10,6 +10,15 @@ from stress_pipeline.io import Signal
 from stress_pipeline.segments import LabeledSegment, build_labeled_segments
 
 
+BASELINE_NORMALIZED_COLUMNS = [
+    "eda_mean",
+    "hr_mean",
+    "ibi_rmssd",
+    "temp_mean",
+    "acc_motion_energy",
+]
+
+
 def _fill_missing(values: np.ndarray) -> np.ndarray:
     values = values.astype(float)
     if values.size == 0:
@@ -323,11 +332,35 @@ def features_for_segment(segment: LabeledSegment, window_seconds: float, overlap
     return rows, report_rows
 
 
+def _add_baseline_normalized_features(features: pd.DataFrame) -> pd.DataFrame:
+    if features.empty or "subject" not in features or "stage" not in features:
+        return features
+
+    baseline_rows = features["stage"].astype(str).eq("Baseline")
+    if not baseline_rows.any():
+        return features
+
+    available_columns = [column for column in BASELINE_NORMALIZED_COLUMNS if column in features]
+    if not available_columns:
+        return features
+
+    baseline_values = features.loc[baseline_rows].groupby("subject")[available_columns].mean(numeric_only=True)
+    normalized = features.copy()
+    subjects = normalized["subject"]
+    for column in available_columns:
+        subject_baseline = subjects.map(baseline_values[column])
+        normalized[f"{column}_delta_from_baseline"] = normalized[column] - subject_baseline
+        valid_baseline = subject_baseline.abs() > 1e-12
+        normalized[f"{column}_ratio_to_baseline"] = np.where(valid_baseline, normalized[column] / subject_baseline, np.nan)
+    return normalized
+
+
 def build_feature_table(
     wearable_root: Path,
     window_seconds: float = 60.0,
     overlap: float = 0.5,
     full_signal_model: bool = True,
+    baseline_normalize: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     segments, report_rows = build_labeled_segments(wearable_root, full_signal_model=full_signal_model)
     feature_rows: list[dict[str, object]] = []
@@ -336,5 +369,7 @@ def build_feature_table(
         feature_rows.extend(rows)
         report_rows.extend(segment_report)
     features = pd.DataFrame(feature_rows)
+    if baseline_normalize:
+        features = _add_baseline_normalized_features(features)
     report = pd.DataFrame(report_rows)
     return features, report
