@@ -64,6 +64,32 @@ def _series_stats(prefix: str, values: np.ndarray) -> dict[str, float]:
     }
 
 
+def _ibi_hrv_features(values: np.ndarray) -> dict[str, float]:
+    values = values.astype(float)
+    valid = values[np.isfinite(values) & (values > 0)]
+    if valid.size == 0:
+        return {
+            "ibi_sdnn": np.nan,
+            "ibi_rmssd": np.nan,
+            "ibi_pnn50": np.nan,
+            "ibi_median": np.nan,
+            "ibi_range": np.nan,
+            "ibi_successive_diff_mean": np.nan,
+            "ibi_successive_diff_std": np.nan,
+        }
+
+    successive_diff = np.diff(valid)
+    return {
+        "ibi_sdnn": float(np.std(valid, ddof=1)) if valid.size > 1 else np.nan,
+        "ibi_rmssd": float(np.sqrt(np.mean(successive_diff**2))) if successive_diff.size else np.nan,
+        "ibi_pnn50": float(np.mean(np.abs(successive_diff) > 0.05)) if successive_diff.size else np.nan,
+        "ibi_median": float(np.median(valid)),
+        "ibi_range": float(np.max(valid) - np.min(valid)),
+        "ibi_successive_diff_mean": float(np.mean(successive_diff)) if successive_diff.size else np.nan,
+        "ibi_successive_diff_std": float(np.std(successive_diff, ddof=1)) if successive_diff.size > 1 else np.nan,
+    }
+
+
 def _trendline_features(values: np.ndarray, sampling_rate: float | None, prefix: str = "eda_trend") -> dict[str, float]:
     values = _fill_missing(values)
     if values.size == 0 or np.all(np.isnan(values)):
@@ -113,7 +139,9 @@ def _features_for_signal(signal_data: Signal, start_seconds: float, end_seconds:
 
     if signal_data.name == "IBI":
         if "ibi_duration" in window:
-            features.update(_series_stats("ibi", window["ibi_duration"].to_numpy(dtype=float)))
+            values = window["ibi_duration"].to_numpy(dtype=float)
+            features.update(_series_stats("ibi", values))
+            features.update(_ibi_hrv_features(values))
         return features
 
     column = window.columns[0] if not window.empty else None
