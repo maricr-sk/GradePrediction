@@ -10,6 +10,8 @@ import numpy as np
 import pandas as pd
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
+from sklearn.decomposition import PCA
+from sklearn.feature_selection import SelectPercentile, f_classif
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, classification_report, confusion_matrix, f1_score
@@ -39,8 +41,43 @@ def feature_columns(features: pd.DataFrame) -> list[str]:
     return [column for column in features.columns if column not in METADATA_COLUMNS and pd.api.types.is_numeric_dtype(features[column])]
 
 
-def _base_models(random_state: int) -> dict[str, Pipeline]:
+def _label_for_float(value: float) -> str:
+    return str(value).replace(".", "p")
+
+
+def _validate_feature_controls(selection_percentiles: list[int], pca_variances: list[float]) -> None:
+    if any(percentile <= 0 or percentile > 100 for percentile in selection_percentiles):
+        raise ValueError("--selection-percentiles values must be in the interval (0, 100].")
+    if any(variance <= 0 or variance > 1 for variance in pca_variances):
+        raise ValueError("--pca-variances values must be in the interval (0, 1].")
+
+
+def _base_estimators(random_state: int) -> dict[str, object]:
     return {
+        "logistic_regression": LogisticRegression(max_iter=2_000, class_weight="balanced", random_state=random_state),
+        "svm_rbf": SVC(C=1.0, kernel="rbf", class_weight="balanced", random_state=random_state),
+        "random_forest": RandomForestClassifier(
+            n_estimators=300,
+            min_samples_leaf=2,
+            class_weight="balanced_subsample",
+            random_state=random_state,
+        ),
+        "gradient_boosting": GradientBoostingClassifier(random_state=random_state),
+    }
+
+
+def _base_models(
+    random_state: int,
+    feature_mode: str = "none",
+    selection_percentiles: list[int] | None = None,
+    pca_variances: list[float] | None = None,
+) -> dict[str, Pipeline]:
+    selection_percentiles = selection_percentiles or [50, 75]
+    pca_variances = pca_variances or [0.9, 0.95]
+    _validate_feature_controls(selection_percentiles, pca_variances)
+
+    estimators = _base_estimators(random_state)
+    models: dict[str, Pipeline] = {
         "dummy": Pipeline(
             [
                 ("imputer", SimpleImputer(strategy="median")),
@@ -51,37 +88,74 @@ def _base_models(random_state: int) -> dict[str, Pipeline]:
             [
                 ("imputer", SimpleImputer(strategy="median")),
                 ("scaler", StandardScaler()),
-                ("model", LogisticRegression(max_iter=2_000, class_weight="balanced", random_state=random_state)),
+                ("model", estimators["logistic_regression"]),
             ]
         ),
         "svm_rbf": Pipeline(
             [
                 ("imputer", SimpleImputer(strategy="median")),
                 ("scaler", StandardScaler()),
-                ("model", SVC(C=1.0, kernel="rbf", class_weight="balanced", random_state=random_state)),
+                ("model", estimators["svm_rbf"]),
             ]
         ),
         "random_forest": Pipeline(
             [
                 ("imputer", SimpleImputer(strategy="median")),
-                (
-                    "model",
-                    RandomForestClassifier(
-                        n_estimators=300,
-                        min_samples_leaf=2,
-                        class_weight="balanced_subsample",
-                        random_state=random_state,
-                    ),
-                ),
+                ("model", estimators["random_forest"]),
             ]
         ),
         "gradient_boosting": Pipeline(
             [
                 ("imputer", SimpleImputer(strategy="median")),
-                ("model", GradientBoostingClassifier(random_state=random_state)),
+                ("model", estimators["gradient_boosting"]),
             ]
         ),
     }
+    if feature_mode == "none":
+        return models
+    if feature_mode not in {"anova", "pca", "anova_pca", "all"}:
+        raise ValueError(f"Unsupported feature mode: {feature_mode}")
+
+    if feature_mode in {"anova", "all"}:
+        for percentile in selection_percentiles:
+            for model_name, estimator in estimators.items():
+                steps = [
+                    ("imputer", SimpleImputer(strategy="median")),
+                    ("select", SelectPercentile(score_func=f_classif, percentile=percentile)),
+                ]
+                if model_name in {"logistic_regression", "svm_rbf"}:
+                    steps.append(("scaler", StandardScaler()))
+                steps.append(("model", estimator))
+                models[f"{model_name}_anova{percentile}"] = Pipeline(steps)
+
+    if feature_mode in {"pca", "all"}:
+        for variance in pca_variances:
+            label = _label_for_float(variance)
+            for model_name in ["logistic_regression", "svm_rbf"]:
+                models[f"{model_name}_pca{label}"] = Pipeline(
+                    [
+                        ("imputer", SimpleImputer(strategy="median")),
+                        ("scaler", StandardScaler()),
+                        ("pca", PCA(n_components=variance, random_state=random_state)),
+                        ("model", estimators[model_name]),
+                    ]
+                )
+
+    if feature_mode in {"anova_pca", "all"}:
+        for percentile in selection_percentiles:
+            for variance in pca_variances:
+                label = _label_for_float(variance)
+                for model_name in ["logistic_regression", "svm_rbf"]:
+                    models[f"{model_name}_anova{percentile}_pca{label}"] = Pipeline(
+                        [
+                            ("imputer", SimpleImputer(strategy="median")),
+                            ("select", SelectPercentile(score_func=f_classif, percentile=percentile)),
+                            ("scaler", StandardScaler()),
+                            ("pca", PCA(n_components=variance, random_state=random_state)),
+                            ("model", estimators[model_name]),
+                        ]
+                    )
+    return models
 
 
 def _maybe_add_smote(pipeline: Pipeline, use_smote: bool, y_train: pd.Series, random_state: int) -> Pipeline:
@@ -190,6 +264,9 @@ def train_and_evaluate(
     output_dir: Path,
     use_smote: bool = False,
     max_motion_quantile: float | None = None,
+    feature_mode: str = "none",
+    selection_percentiles: list[int] | None = None,
+    pca_variances: list[float] | None = None,
     random_state: int = 42,
 ) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -199,7 +276,13 @@ def train_and_evaluate(
 
     x = features[cols]
     y_for_split = fixed_stress_bins(features["stress_score"])
-    model_results: dict[str, list[dict[str, Any]]] = {name: [] for name in _base_models(random_state)}
+    models = _base_models(
+        random_state,
+        feature_mode=feature_mode,
+        selection_percentiles=selection_percentiles,
+        pca_variances=pca_variances,
+    )
+    model_results: dict[str, list[dict[str, Any]]] = {name: [] for name in models}
 
     fold_filter_results: list[dict[str, Any]] = []
     for fold_idx, (train_idx, valid_idx) in enumerate(_splitter(features, y_for_split, random_state)):
@@ -224,7 +307,7 @@ def train_and_evaluate(
             features.iloc[valid_idx]["stress_score"],
             binning,
         )
-        for model_name, base_model in _base_models(random_state).items():
+        for model_name, base_model in models.items():
             if y_train.nunique() < 2:
                 continue
             model = _maybe_add_smote(deepcopy(base_model), use_smote, y_train, random_state)
@@ -278,7 +361,7 @@ def train_and_evaluate(
         full_y = full_binner.transform(full_scores)
         final_bin_info = {"mode": "quantile", "edges": list(full_binner.edges_ or [])}
 
-    final_model = deepcopy(_base_models(random_state)[best["model"]])
+    final_model = deepcopy(models[best["model"]])
     final_model = _maybe_add_smote(final_model, use_smote, full_y, random_state)
     final_model.fit(x.iloc[final_idx], full_y)
 
@@ -288,6 +371,7 @@ def train_and_evaluate(
         "binning": final_bin_info,
         "label_order": LABEL_ORDER,
         "motion_filter": final_motion_filter,
+        "feature_mode": feature_mode,
     }
     joblib.dump(bundle, output_dir / f"stress_model_{binning}.joblib")
 
@@ -295,6 +379,9 @@ def train_and_evaluate(
         "binning": binning,
         "use_smote": use_smote,
         "max_motion_quantile": max_motion_quantile,
+        "feature_mode": feature_mode,
+        "selection_percentiles": selection_percentiles or [50, 75],
+        "pca_variances": pca_variances or [0.9, 0.95],
         "motion_filter_column": MOTION_FILTER_COLUMN,
         "feature_columns": cols,
         "n_rows": int(len(features)),

@@ -30,6 +30,14 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Drop windows above this training-fold quantile of ACC motion energy, e.g. 0.95.",
     )
+    parser.add_argument(
+        "--feature-mode",
+        choices=["none", "anova", "pca", "anova_pca", "all"],
+        default="none",
+        help="Fit ANOVA feature selection and/or PCA inside each CV fold.",
+    )
+    parser.add_argument("--selection-percentiles", type=int, nargs="+", default=[50, 75])
+    parser.add_argument("--pca-variances", type=float, nargs="+", default=[0.9, 0.95])
     parser.add_argument("--random-state", type=int, default=42)
     return parser.parse_args()
 
@@ -60,6 +68,9 @@ def main() -> None:
         output_dir=args.output_dir,
         use_smote=args.use_smote,
         max_motion_quantile=args.max_motion_quantile,
+        feature_mode=args.feature_mode,
+        selection_percentiles=args.selection_percentiles,
+        pca_variances=args.pca_variances,
         random_state=args.random_state,
     )
     best = metrics["best_model"]
