@@ -1,0 +1,68 @@
+#!/usr/bin/env python
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from stress_pipeline.constraints import build_quality_report_rows
+from stress_pipeline.features import build_feature_table
+from stress_pipeline.labels import apply_binning
+from stress_pipeline.modeling import train_and_evaluate
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Train a stress classifier from wearable physiological features.")
+    parser.add_argument("--wearable-root", type=Path, default=Path("wearable-data"))
+    parser.add_argument("--output-dir", type=Path, default=Path("artifacts"))
+    parser.add_argument("--binning", choices=["fixed", "quantile"], default="fixed")
+    parser.add_argument("--window-seconds", type=float, default=60.0)
+    parser.add_argument("--overlap", type=float, default=0.5)
+    parser.add_argument("--use-smote", action="store_true")
+    parser.add_argument("--random-state", type=int, default=42)
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+
+    features, feature_report = build_feature_table(
+        args.wearable_root,
+        window_seconds=args.window_seconds,
+        overlap=args.overlap,
+        full_signal_model=True,
+    )
+    if features.empty:
+        raise SystemExit("No features were produced. Check input paths and tag mappings.")
+
+    features["stress_bin"] = apply_binning(features["stress_score"], args.binning)
+    features.to_csv(args.output_dir / "stress_features.csv", index=False)
+
+    base_report = pd.DataFrame(build_quality_report_rows(args.wearable_root / "Wearable_Dataset" / "STRESS"))
+    report = pd.concat([base_report, feature_report], ignore_index=True)
+    report.to_csv(args.output_dir / "stress_quality_report.csv", index=False)
+
+    metrics = train_and_evaluate(
+        features,
+        binning=args.binning,
+        output_dir=args.output_dir,
+        use_smote=args.use_smote,
+        random_state=args.random_state,
+    )
+    best = metrics["best_model"]
+    print(
+        f"best_model={best['model']} "
+        f"mean_macro_f1={best['mean_macro_f1']:.3f} "
+        f"mean_balanced_accuracy={best['mean_balanced_accuracy']:.3f}"
+    )
+    print(f"rows={metrics['n_rows']} subjects={metrics['n_subjects']} binning={args.binning}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,201 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy import signal
+
+from stress_pipeline.io import Signal
+from stress_pipeline.segments import LabeledSegment, build_labeled_segments
+
+
+def _fill_missing(values: np.ndarray) -> np.ndarray:
+    values = values.astype(float)
+    if values.size == 0:
+        return values
+    if np.all(np.isnan(values)):
+        return values
+    mean_value = np.nanmean(values)
+    return np.where(np.isnan(values), mean_value, values)
+
+
+def _safe_filter(values: np.ndarray, sampling_rate: float | None, cutoff: float, kind: str, order: int = 3) -> np.ndarray:
+    values = _fill_missing(values)
+    if values.size < max(12, order * 4) or sampling_rate is None or sampling_rate <= 0:
+        return values
+    nyquist = sampling_rate / 2.0
+    normalized = cutoff / nyquist
+    if normalized >= 1.0:
+        normalized = 0.99
+    if normalized <= 0:
+        return values
+    try:
+        b, a = signal.butter(order, normalized, btype=kind)
+        return signal.filtfilt(b, a, values)
+    except ValueError:
+        return values
+
+
+def _signal_values_for_window(signal_data: Signal, start_seconds: float, end_seconds: float) -> pd.DataFrame:
+    if signal_data.values.empty:
+        return signal_data.values
+    if signal_data.name == "IBI":
+        mask = (signal_data.time_seconds >= start_seconds) & (signal_data.time_seconds < end_seconds)
+    else:
+        mask = (signal_data.time_seconds >= start_seconds) & (signal_data.time_seconds < end_seconds)
+    return signal_data.values.loc[mask].reset_index(drop=True)
+
+
+def _series_stats(prefix: str, values: np.ndarray) -> dict[str, float]:
+    values = _fill_missing(values)
+    if values.size == 0 or np.all(np.isnan(values)):
+        return {
+            f"{prefix}_mean": np.nan,
+            f"{prefix}_std": np.nan,
+            f"{prefix}_min": np.nan,
+            f"{prefix}_max": np.nan,
+        }
+    return {
+        f"{prefix}_mean": float(np.nanmean(values)),
+        f"{prefix}_std": float(np.nanstd(values)),
+        f"{prefix}_min": float(np.nanmin(values)),
+        f"{prefix}_max": float(np.nanmax(values)),
+    }
+
+
+def _eda_trend_features(values: np.ndarray, sampling_rate: float | None) -> dict[str, float]:
+    values = _fill_missing(values)
+    if values.size == 0 or np.all(np.isnan(values)):
+        return {
+            "eda_trend_ratio_mid_over_edges": np.nan,
+            "eda_trend_diff_mean": np.nan,
+            "eda_trend_diff_var": np.nan,
+        }
+    trend = _safe_filter(values, sampling_rate, cutoff=0.01, kind="low")
+    thirds = np.array_split(trend, 3)
+    means = [np.nanmean(part) if part.size else np.nan for part in thirds]
+    variances = [np.nanvar(part) if part.size else np.nan for part in thirds]
+    denominator = means[0] + means[2]
+    diff = np.diff(trend)
+    return {
+        "eda_trend_start_mean": float(means[0]),
+        "eda_trend_mid_mean": float(means[1]),
+        "eda_trend_end_mean": float(means[2]),
+        "eda_trend_start_var": float(variances[0]),
+        "eda_trend_mid_var": float(variances[1]),
+        "eda_trend_end_var": float(variances[2]),
+        "eda_trend_ratio_mid_over_edges": float(means[1] / denominator) if denominator else np.nan,
+        "eda_trend_diff_mean": float(np.nanmean(diff)) if diff.size else np.nan,
+        "eda_trend_diff_var": float(np.nanvar(diff)) if diff.size else np.nan,
+    }
+
+
+def _features_for_signal(signal_data: Signal, start_seconds: float, end_seconds: float) -> dict[str, float]:
+    window = _signal_values_for_window(signal_data, start_seconds, end_seconds)
+    features: dict[str, float] = {}
+    if signal_data.name == "ACC":
+        for column in ["acc_x", "acc_y", "acc_z"]:
+            if column in window:
+                values = _safe_filter(window[column].to_numpy(dtype=float), signal_data.sampling_rate, 0.5, "high")
+                features.update(_series_stats(column, values))
+        if {"acc_x", "acc_y", "acc_z"}.issubset(window.columns):
+            magnitude = np.sqrt((window[["acc_x", "acc_y", "acc_z"]].to_numpy(dtype=float) ** 2).sum(axis=1))
+            magnitude = _safe_filter(magnitude, signal_data.sampling_rate, 0.5, "high")
+            features.update(_series_stats("acc_magnitude", magnitude))
+        return features
+
+    if signal_data.name == "IBI":
+        if "ibi_duration" in window:
+            features.update(_series_stats("ibi", window["ibi_duration"].to_numpy(dtype=float)))
+        return features
+
+    column = window.columns[0] if not window.empty else None
+    values = window[column].to_numpy(dtype=float) if column else np.array([])
+    if signal_data.name == "EDA":
+        values = _safe_filter(values, signal_data.sampling_rate, 1.9, "low")
+        features.update(_series_stats("eda", values))
+        features.update(_eda_trend_features(values, signal_data.sampling_rate))
+    elif signal_data.name == "BVP":
+        features.update(_series_stats("bvp", _safe_filter(values, signal_data.sampling_rate, 0.5, "high")))
+    elif signal_data.name == "HR":
+        features.update(_series_stats("hr", values))
+    elif signal_data.name == "TEMP":
+        features.update(_series_stats("temp", values))
+    return features
+
+
+def _window_bounds(start_seconds: float, end_seconds: float, window_seconds: float, overlap: float) -> list[tuple[float, float]]:
+    duration = end_seconds - start_seconds
+    if duration <= 0:
+        return []
+    if duration <= window_seconds:
+        return [(start_seconds, end_seconds)]
+    step = window_seconds * (1.0 - overlap)
+    bounds: list[tuple[float, float]] = []
+    current = start_seconds
+    while current + window_seconds <= end_seconds:
+        bounds.append((current, current + window_seconds))
+        current += step
+    if bounds and bounds[-1][1] < end_seconds:
+        bounds.append((end_seconds - window_seconds, end_seconds))
+    return bounds
+
+
+def features_for_segment(segment: LabeledSegment, window_seconds: float, overlap: float) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
+    rows: list[dict[str, object]] = []
+    report_rows: list[dict[str, object]] = []
+    for window_index, (start_seconds, end_seconds) in enumerate(
+        _window_bounds(segment.start_seconds, segment.end_seconds, window_seconds, overlap)
+    ):
+        row: dict[str, object] = {
+            "subject": segment.subject,
+            "protocol": segment.protocol,
+            "stage": segment.stage,
+            "window_index": window_index,
+            "window_start_seconds": start_seconds,
+            "window_end_seconds": end_seconds,
+            "stress_score": segment.stress_score,
+        }
+        for signal_name, signal_data in segment.session.signals.items():
+            if signal_name in segment.dropped_signals:
+                report_rows.append(
+                    {
+                        "subject": segment.subject,
+                        "stage": segment.stage,
+                        "window_start": start_seconds,
+                        "action": "drop_signal_features",
+                        "reason": f"{signal_name} marked unreliable by data_constraints.txt",
+                    }
+                )
+                continue
+            row.update(_features_for_signal(signal_data, start_seconds, end_seconds))
+        rows.append(row)
+    if not rows:
+        report_rows.append(
+            {
+                "subject": segment.subject,
+                "stage": segment.stage,
+                "window_start": "",
+                "action": "drop_stage",
+                "reason": "no valid feature windows",
+            }
+        )
+    return rows, report_rows
+
+
+def build_feature_table(
+    wearable_root: Path,
+    window_seconds: float = 60.0,
+    overlap: float = 0.5,
+    full_signal_model: bool = True,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    segments, report_rows = build_labeled_segments(wearable_root, full_signal_model=full_signal_model)
+    feature_rows: list[dict[str, object]] = []
+    for segment in segments:
+        rows, segment_report = features_for_segment(segment, window_seconds, overlap)
+        feature_rows.extend(rows)
+        report_rows.extend(segment_report)
+    features = pd.DataFrame(feature_rows)
+    report = pd.DataFrame(report_rows)
+    return features, report

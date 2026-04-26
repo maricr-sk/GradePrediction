@@ -1,0 +1,238 @@
+from __future__ import annotations
+
+import json
+from copy import deepcopy
+from pathlib import Path
+from typing import Any
+
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.dummy import DummyClassifier
+from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, balanced_accuracy_score, classification_report, confusion_matrix, f1_score
+from sklearn.model_selection import GroupKFold, StratifiedGroupKFold
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+
+from stress_pipeline.labels import StressQuantileBinner, fixed_stress_bins
+
+
+LABEL_ORDER = ["low", "medium", "high"]
+METADATA_COLUMNS = {
+    "subject",
+    "protocol",
+    "stage",
+    "window_index",
+    "window_start_seconds",
+    "window_end_seconds",
+    "stress_score",
+    "stress_bin",
+}
+
+
+def feature_columns(features: pd.DataFrame) -> list[str]:
+    return [column for column in features.columns if column not in METADATA_COLUMNS and pd.api.types.is_numeric_dtype(features[column])]
+
+
+def _base_models(random_state: int) -> dict[str, Pipeline]:
+    return {
+        "dummy": Pipeline(
+            [
+                ("imputer", SimpleImputer(strategy="median")),
+                ("model", DummyClassifier(strategy="most_frequent")),
+            ]
+        ),
+        "logistic_regression": Pipeline(
+            [
+                ("imputer", SimpleImputer(strategy="median")),
+                ("scaler", StandardScaler()),
+                ("model", LogisticRegression(max_iter=2_000, class_weight="balanced", random_state=random_state)),
+            ]
+        ),
+        "svm_rbf": Pipeline(
+            [
+                ("imputer", SimpleImputer(strategy="median")),
+                ("scaler", StandardScaler()),
+                ("model", SVC(C=1.0, kernel="rbf", class_weight="balanced", random_state=random_state)),
+            ]
+        ),
+        "random_forest": Pipeline(
+            [
+                ("imputer", SimpleImputer(strategy="median")),
+                (
+                    "model",
+                    RandomForestClassifier(
+                        n_estimators=300,
+                        min_samples_leaf=2,
+                        class_weight="balanced_subsample",
+                        random_state=random_state,
+                    ),
+                ),
+            ]
+        ),
+        "gradient_boosting": Pipeline(
+            [
+                ("imputer", SimpleImputer(strategy="median")),
+                ("model", GradientBoostingClassifier(random_state=random_state)),
+            ]
+        ),
+    }
+
+
+def _maybe_add_smote(pipeline: Pipeline, use_smote: bool, y_train: pd.Series, random_state: int) -> Pipeline:
+    if not use_smote:
+        return pipeline
+    min_class_count = y_train.value_counts().min()
+    if min_class_count < 2:
+        return pipeline
+    try:
+        from imblearn.over_sampling import SMOTE
+        from imblearn.pipeline import Pipeline as ImbPipeline
+    except ImportError:
+        return pipeline
+
+    steps = list(pipeline.steps)
+    insert_at = 1
+    if len(steps) > 1 and steps[1][0] == "scaler":
+        insert_at = 2
+    k_neighbors = max(1, min(5, int(min_class_count) - 1))
+    steps.insert(insert_at, ("smote", SMOTE(k_neighbors=k_neighbors, random_state=random_state)))
+    return ImbPipeline(steps)
+
+
+def _splitter(features: pd.DataFrame, y_for_split: pd.Series, random_state: int):
+    groups = features["subject"].astype(str)
+    n_groups = groups.nunique()
+    n_splits = min(5, n_groups)
+    min_class = y_for_split.value_counts().min()
+    if n_splits >= 2 and min_class >= n_splits:
+        splitter = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
+        return splitter.split(features, y_for_split, groups)
+    splitter = GroupKFold(n_splits=max(2, n_splits))
+    return splitter.split(features, y_for_split, groups)
+
+
+def _fold_labels(train_scores: pd.Series, valid_scores: pd.Series, binning: str) -> tuple[pd.Series, pd.Series, dict[str, Any]]:
+    if binning == "fixed":
+        return fixed_stress_bins(train_scores), fixed_stress_bins(valid_scores), {"mode": "fixed", "edges": [3.0, 6.0]}
+    if binning == "quantile":
+        binner = StressQuantileBinner().fit(train_scores)
+        return binner.transform(train_scores), binner.transform(valid_scores), {"mode": "quantile", "edges": list(binner.edges_ or [])}
+    raise ValueError(f"Unsupported binning mode: {binning}")
+
+
+def _metrics(y_true: pd.Series, y_pred: np.ndarray) -> dict[str, Any]:
+    return {
+        "accuracy": float(accuracy_score(y_true, y_pred)),
+        "balanced_accuracy": float(balanced_accuracy_score(y_true, y_pred)),
+        "macro_f1": float(f1_score(y_true, y_pred, labels=LABEL_ORDER, average="macro", zero_division=0)),
+        "classification_report": classification_report(y_true, y_pred, labels=LABEL_ORDER, output_dict=True, zero_division=0),
+        "confusion_matrix": confusion_matrix(y_true, y_pred, labels=LABEL_ORDER).tolist(),
+    }
+
+
+def train_and_evaluate(
+    features: pd.DataFrame,
+    binning: str,
+    output_dir: Path,
+    use_smote: bool = False,
+    random_state: int = 42,
+) -> dict[str, Any]:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    cols = feature_columns(features)
+    if not cols:
+        raise ValueError("No numeric feature columns were produced.")
+
+    x = features[cols]
+    y_for_split = fixed_stress_bins(features["stress_score"])
+    model_results: dict[str, list[dict[str, Any]]] = {name: [] for name in _base_models(random_state)}
+
+    for fold_idx, (train_idx, valid_idx) in enumerate(_splitter(features, y_for_split, random_state)):
+        train_subjects = set(features.iloc[train_idx]["subject"])
+        valid_subjects = set(features.iloc[valid_idx]["subject"])
+        overlap = train_subjects & valid_subjects
+        if overlap:
+            raise AssertionError(f"Subject leakage across fold {fold_idx}: {sorted(overlap)}")
+
+        y_train, y_valid, bin_info = _fold_labels(
+            features.iloc[train_idx]["stress_score"],
+            features.iloc[valid_idx]["stress_score"],
+            binning,
+        )
+        for model_name, base_model in _base_models(random_state).items():
+            if y_train.nunique() < 2:
+                continue
+            model = _maybe_add_smote(deepcopy(base_model), use_smote, y_train, random_state)
+            model.fit(x.iloc[train_idx], y_train)
+            predictions = model.predict(x.iloc[valid_idx])
+            result = _metrics(y_valid, predictions)
+            result.update(
+                {
+                    "fold": fold_idx,
+                    "model": model_name,
+                    "binning": bin_info,
+                    "train_subjects": sorted(train_subjects),
+                    "valid_subjects": sorted(valid_subjects),
+                    "train_class_counts": y_train.value_counts().to_dict(),
+                    "valid_class_counts": y_valid.value_counts().to_dict(),
+                }
+            )
+            model_results[model_name].append(result)
+
+    summary = []
+    for model_name, fold_results in model_results.items():
+        if not fold_results:
+            continue
+        summary.append(
+            {
+                "model": model_name,
+                "folds": len(fold_results),
+                "mean_macro_f1": float(np.mean([fold["macro_f1"] for fold in fold_results])),
+                "mean_balanced_accuracy": float(np.mean([fold["balanced_accuracy"] for fold in fold_results])),
+                "mean_accuracy": float(np.mean([fold["accuracy"] for fold in fold_results])),
+            }
+        )
+    if not summary:
+        raise ValueError("No model could be trained with the available labels.")
+    best = max(summary, key=lambda row: (row["mean_macro_f1"], row["mean_balanced_accuracy"]))
+
+    full_scores = features["stress_score"]
+    if binning == "fixed":
+        full_y = fixed_stress_bins(full_scores)
+        final_bin_info = {"mode": "fixed", "edges": [3.0, 6.0]}
+    else:
+        full_binner = StressQuantileBinner().fit(full_scores)
+        full_y = full_binner.transform(full_scores)
+        final_bin_info = {"mode": "quantile", "edges": list(full_binner.edges_ or [])}
+
+    final_model = deepcopy(_base_models(random_state)[best["model"]])
+    final_model = _maybe_add_smote(final_model, use_smote, full_y, random_state)
+    final_model.fit(x, full_y)
+
+    bundle = {
+        "model": final_model,
+        "feature_columns": cols,
+        "binning": final_bin_info,
+        "label_order": LABEL_ORDER,
+    }
+    joblib.dump(bundle, output_dir / f"stress_model_{binning}.joblib")
+
+    metrics = {
+        "binning": binning,
+        "use_smote": use_smote,
+        "feature_columns": cols,
+        "n_rows": int(len(features)),
+        "n_subjects": int(features["subject"].nunique()),
+        "overall_class_counts": full_y.value_counts().to_dict(),
+        "best_model": best,
+        "model_summary": summary,
+        "fold_results": [fold for folds in model_results.values() for fold in folds],
+        "final_binning": final_bin_info,
+    }
+    with (output_dir / f"stress_metrics_{binning}.json").open("w", encoding="utf-8") as fh:
+        json.dump(metrics, fh, indent=2)
+    return metrics

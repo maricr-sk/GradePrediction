@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grade-prediction"
+version = "0.1.0"
+description = "Physiological stress prediction from Empatica wearable signals."
+requires-python = ">=3.10"
+dependencies = [
+    "joblib",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "scipy",
+]
+
+[project.optional-dependencies]
+resampling = ["imbalanced-learn"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
