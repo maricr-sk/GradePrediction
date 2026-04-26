@@ -24,6 +24,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--window-seconds", type=float, default=60.0)
     parser.add_argument("--overlap", type=float, default=0.5)
     parser.add_argument("--use-smote", action="store_true")
+    parser.add_argument(
+        "--max-motion-quantile",
+        type=float,
+        default=None,
+        help="Drop windows above this training-fold quantile of ACC motion energy, e.g. 0.95.",
+    )
     parser.add_argument("--random-state", type=int, default=42)
     return parser.parse_args()
 
@@ -53,6 +59,7 @@ def main() -> None:
         binning=args.binning,
         output_dir=args.output_dir,
         use_smote=args.use_smote,
+        max_motion_quantile=args.max_motion_quantile,
         random_state=args.random_state,
     )
     best = metrics["best_model"]

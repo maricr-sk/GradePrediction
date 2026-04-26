@@ -22,6 +22,7 @@ from stress_pipeline.labels import StressQuantileBinner, fixed_stress_bins
 
 
 LABEL_ORDER = ["low", "medium", "high"]
+MOTION_FILTER_COLUMN = "acc_motion_energy"
 METADATA_COLUMNS = {
     "subject",
     "protocol",
@@ -125,6 +126,54 @@ def _fold_labels(train_scores: pd.Series, valid_scores: pd.Series, binning: str)
     raise ValueError(f"Unsupported binning mode: {binning}")
 
 
+def _motion_filtered_indices(
+    features: pd.DataFrame,
+    train_idx: np.ndarray,
+    valid_idx: np.ndarray,
+    max_motion_quantile: float | None,
+) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    info: dict[str, Any] = {
+        "enabled": max_motion_quantile is not None,
+        "column": MOTION_FILTER_COLUMN,
+        "max_motion_quantile": max_motion_quantile,
+        "train_rows_before": int(len(train_idx)),
+        "valid_rows_before": int(len(valid_idx)),
+        "train_rows_after": int(len(train_idx)),
+        "valid_rows_after": int(len(valid_idx)),
+        "cutoff": None,
+    }
+    if max_motion_quantile is None:
+        return train_idx, valid_idx, info
+    if not 0 < max_motion_quantile <= 1:
+        raise ValueError("--max-motion-quantile must be in the interval (0, 1].")
+    if MOTION_FILTER_COLUMN not in features:
+        info["reason"] = f"{MOTION_FILTER_COLUMN} not available"
+        return train_idx, valid_idx, info
+
+    train_motion = pd.to_numeric(features.iloc[train_idx][MOTION_FILTER_COLUMN], errors="coerce")
+    finite_train_motion = train_motion[np.isfinite(train_motion)]
+    if finite_train_motion.empty:
+        info["reason"] = "no finite training motion values"
+        return train_idx, valid_idx, info
+
+    cutoff = float(finite_train_motion.quantile(max_motion_quantile))
+    valid_motion = pd.to_numeric(features.iloc[valid_idx][MOTION_FILTER_COLUMN], errors="coerce")
+    train_keep = train_motion.isna() | (train_motion <= cutoff)
+    valid_keep = valid_motion.isna() | (valid_motion <= cutoff)
+    filtered_train_idx = train_idx[train_keep.to_numpy()]
+    filtered_valid_idx = valid_idx[valid_keep.to_numpy()]
+    info.update(
+        {
+            "train_rows_after": int(len(filtered_train_idx)),
+            "valid_rows_after": int(len(filtered_valid_idx)),
+            "train_rows_dropped": int(len(train_idx) - len(filtered_train_idx)),
+            "valid_rows_dropped": int(len(valid_idx) - len(filtered_valid_idx)),
+            "cutoff": cutoff,
+        }
+    )
+    return filtered_train_idx, filtered_valid_idx, info
+
+
 def _metrics(y_true: pd.Series, y_pred: np.ndarray) -> dict[str, Any]:
     return {
         "accuracy": float(accuracy_score(y_true, y_pred)),
@@ -140,6 +189,7 @@ def train_and_evaluate(
     binning: str,
     output_dir: Path,
     use_smote: bool = False,
+    max_motion_quantile: float | None = None,
     random_state: int = 42,
 ) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -151,12 +201,23 @@ def train_and_evaluate(
     y_for_split = fixed_stress_bins(features["stress_score"])
     model_results: dict[str, list[dict[str, Any]]] = {name: [] for name in _base_models(random_state)}
 
+    fold_filter_results: list[dict[str, Any]] = []
     for fold_idx, (train_idx, valid_idx) in enumerate(_splitter(features, y_for_split, random_state)):
+        train_idx = np.asarray(train_idx)
+        valid_idx = np.asarray(valid_idx)
         train_subjects = set(features.iloc[train_idx]["subject"])
         valid_subjects = set(features.iloc[valid_idx]["subject"])
         overlap = train_subjects & valid_subjects
         if overlap:
             raise AssertionError(f"Subject leakage across fold {fold_idx}: {sorted(overlap)}")
+
+        train_idx, valid_idx, motion_filter_info = _motion_filtered_indices(
+            features, train_idx, valid_idx, max_motion_quantile
+        )
+        motion_filter_info["fold"] = fold_idx
+        fold_filter_results.append(motion_filter_info)
+        if len(train_idx) == 0 or len(valid_idx) == 0:
+            continue
 
         y_train, y_valid, bin_info = _fold_labels(
             features.iloc[train_idx]["stress_score"],
@@ -179,6 +240,7 @@ def train_and_evaluate(
                     "valid_subjects": sorted(valid_subjects),
                     "train_class_counts": y_train.value_counts().to_dict(),
                     "valid_class_counts": y_valid.value_counts().to_dict(),
+                    "motion_filter": motion_filter_info,
                 }
             )
             model_results[model_name].append(result)
@@ -200,7 +262,14 @@ def train_and_evaluate(
         raise ValueError("No model could be trained with the available labels.")
     best = max(summary, key=lambda row: (row["mean_macro_f1"], row["mean_balanced_accuracy"]))
 
-    full_scores = features["stress_score"]
+    final_idx = np.arange(len(features))
+    final_idx, _, final_motion_filter = _motion_filtered_indices(
+        features, final_idx, np.array([], dtype=int), max_motion_quantile
+    )
+    if len(final_idx) == 0:
+        raise ValueError("Motion filtering removed all rows from final training.")
+
+    full_scores = features.iloc[final_idx]["stress_score"]
     if binning == "fixed":
         full_y = fixed_stress_bins(full_scores)
         final_bin_info = {"mode": "fixed", "edges": [3.0, 6.0]}
@@ -211,25 +280,30 @@ def train_and_evaluate(
 
     final_model = deepcopy(_base_models(random_state)[best["model"]])
     final_model = _maybe_add_smote(final_model, use_smote, full_y, random_state)
-    final_model.fit(x, full_y)
+    final_model.fit(x.iloc[final_idx], full_y)
 
     bundle = {
         "model": final_model,
         "feature_columns": cols,
         "binning": final_bin_info,
         "label_order": LABEL_ORDER,
+        "motion_filter": final_motion_filter,
     }
     joblib.dump(bundle, output_dir / f"stress_model_{binning}.joblib")
 
     metrics = {
         "binning": binning,
         "use_smote": use_smote,
+        "max_motion_quantile": max_motion_quantile,
+        "motion_filter_column": MOTION_FILTER_COLUMN,
         "feature_columns": cols,
         "n_rows": int(len(features)),
         "n_subjects": int(features["subject"].nunique()),
         "overall_class_counts": full_y.value_counts().to_dict(),
         "best_model": best,
         "model_summary": summary,
+        "fold_filter_results": fold_filter_results,
+        "final_motion_filter": final_motion_filter,
         "fold_results": [fold for folds in model_results.values() for fold in folds],
         "final_binning": final_bin_info,
     }

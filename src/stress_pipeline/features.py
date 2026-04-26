@@ -90,6 +90,27 @@ def _ibi_hrv_features(values: np.ndarray) -> dict[str, float]:
     }
 
 
+def _motion_quality_features(values: np.ndarray) -> dict[str, float]:
+    values = _fill_missing(values)
+    if values.size == 0 or np.all(np.isnan(values)):
+        return {
+            "acc_motion_intensity_mean": np.nan,
+            "acc_motion_intensity_std": np.nan,
+            "acc_motion_intensity_max": np.nan,
+            "acc_motion_energy": np.nan,
+            "acc_motion_quality_score": np.nan,
+        }
+
+    energy = float(np.nanmean(values**2))
+    return {
+        "acc_motion_intensity_mean": float(np.nanmean(values)),
+        "acc_motion_intensity_std": float(np.nanstd(values)),
+        "acc_motion_intensity_max": float(np.nanmax(values)),
+        "acc_motion_energy": energy,
+        "acc_motion_quality_score": float(1.0 / (1.0 + energy)),
+    }
+
+
 def _trendline_features(values: np.ndarray, sampling_rate: float | None, prefix: str = "eda_trend") -> dict[str, float]:
     values = _fill_missing(values)
     if values.size == 0 or np.all(np.isnan(values)):
@@ -127,14 +148,19 @@ def _features_for_signal(signal_data: Signal, start_seconds: float, end_seconds:
     window = _signal_values_for_window(signal_data, start_seconds, end_seconds)
     features: dict[str, float] = {}
     if signal_data.name == "ACC":
+        filtered_axes: list[np.ndarray] = []
         for column in ["acc_x", "acc_y", "acc_z"]:
             if column in window:
                 values = _safe_filter(window[column].to_numpy(dtype=float), signal_data.sampling_rate, 0.5, "high")
+                filtered_axes.append(values)
                 features.update(_series_stats(column, values))
         if {"acc_x", "acc_y", "acc_z"}.issubset(window.columns):
             magnitude = np.sqrt((window[["acc_x", "acc_y", "acc_z"]].to_numpy(dtype=float) ** 2).sum(axis=1))
             magnitude = _safe_filter(magnitude, signal_data.sampling_rate, 0.5, "high")
             features.update(_series_stats("acc_magnitude", magnitude))
+        if len(filtered_axes) == 3:
+            motion_intensity = np.sqrt((np.vstack(filtered_axes).T**2).sum(axis=1))
+            features.update(_motion_quality_features(motion_intensity))
         return features
 
     if signal_data.name == "IBI":

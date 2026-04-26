@@ -1,0 +1,79 @@
+subject,scope,action,reason,stage,window_start
+S02,ACC,trim_signal,duplicated raw values start at file row 49545,,
+S02,BVP,trim_signal,duplicated raw values start at file row 99091,,
+S02,EDA,trim_signal,duplicated raw values start at file row 6195,,
+S02,TEMP,trim_signal,duplicated raw values start at file row 6195,,
+S02,"HR,IBI",drop_signal_features,duplicate boundary unclear for Empatica-derived HR and IBI,,
+f07,session,exclude_full_signal_model,only EDA and ACC are valid because the wristband dock covered PPG and temperature sensors,,
+f14,session,merge_split_session,baseline is in f14_a and remaining protocol is in f14_b,,
+f07,,drop_session,excluded from full-signal model by data_constraints.txt,,
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Baseline,1.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Baseline,1.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Baseline,31.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Baseline,31.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Baseline,61.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Baseline,61.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Baseline,91.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Baseline,91.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Baseline,121.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Baseline,121.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Baseline,133.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Baseline,133.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Stroop,279.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Stroop,279.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Stroop,309.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Stroop,309.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Stroop,335.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Stroop,335.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,First Rest,395.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,First Rest,395.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,First Rest,425.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,First Rest,425.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,First Rest,455.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,First Rest,455.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,First Rest,485.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,First Rest,485.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,First Rest,515.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,First Rest,515.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,First Rest,545.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,First Rest,545.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,First Rest,575.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,First Rest,575.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,First Rest,584.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,First Rest,584.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,TMCT,644.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,TMCT,644.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,TMCT,674.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,TMCT,674.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,TMCT,704.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,TMCT,704.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,TMCT,711.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,TMCT,711.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Second Rest,771.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Second Rest,771.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Second Rest,801.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Second Rest,801.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Second Rest,831.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Second Rest,831.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Second Rest,861.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Second Rest,861.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Second Rest,891.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Second Rest,891.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Second Rest,921.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Second Rest,921.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Second Rest,951.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Second Rest,951.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Second Rest,981.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Second Rest,981.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Second Rest,1011.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Second Rest,1011.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Second Rest,1041.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Second Rest,1041.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Second Rest,1066.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Second Rest,1066.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Real Opinion,1126.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Real Opinion,1126.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Opposite Opinion,1189.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Opposite Opinion,1189.0
+S02,,drop_signal_features,HR marked unreliable by data_constraints.txt,Subtract,1247.0
+S02,,drop_signal_features,IBI marked unreliable by data_constraints.txt,Subtract,1247.0
