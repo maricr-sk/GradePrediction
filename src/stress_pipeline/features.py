@@ -64,13 +64,19 @@ def _series_stats(prefix: str, values: np.ndarray) -> dict[str, float]:
     }
 
 
-def _eda_trend_features(values: np.ndarray, sampling_rate: float | None) -> dict[str, float]:
+def _eda_trend_features(values: np.ndarray, sampling_rate: float | None, prefix: str = "eda_trend") -> dict[str, float]:
     values = _fill_missing(values)
     if values.size == 0 or np.all(np.isnan(values)):
         return {
-            "eda_trend_ratio_mid_over_edges": np.nan,
-            "eda_trend_diff_mean": np.nan,
-            "eda_trend_diff_var": np.nan,
+            f"{prefix}_start_mean": np.nan,
+            f"{prefix}_mid_mean": np.nan,
+            f"{prefix}_end_mean": np.nan,
+            f"{prefix}_start_var": np.nan,
+            f"{prefix}_mid_var": np.nan,
+            f"{prefix}_end_var": np.nan,
+            f"{prefix}_ratio_mid_over_edges": np.nan,
+            f"{prefix}_diff_mean": np.nan,
+            f"{prefix}_diff_var": np.nan,
         }
     trend = _safe_filter(values, sampling_rate, cutoff=0.01, kind="low")
     thirds = np.array_split(trend, 3)
@@ -79,15 +85,15 @@ def _eda_trend_features(values: np.ndarray, sampling_rate: float | None) -> dict
     denominator = means[0] + means[2]
     diff = np.diff(trend)
     return {
-        "eda_trend_start_mean": float(means[0]),
-        "eda_trend_mid_mean": float(means[1]),
-        "eda_trend_end_mean": float(means[2]),
-        "eda_trend_start_var": float(variances[0]),
-        "eda_trend_mid_var": float(variances[1]),
-        "eda_trend_end_var": float(variances[2]),
-        "eda_trend_ratio_mid_over_edges": float(means[1] / denominator) if denominator else np.nan,
-        "eda_trend_diff_mean": float(np.nanmean(diff)) if diff.size else np.nan,
-        "eda_trend_diff_var": float(np.nanvar(diff)) if diff.size else np.nan,
+        f"{prefix}_start_mean": float(means[0]),
+        f"{prefix}_mid_mean": float(means[1]),
+        f"{prefix}_end_mean": float(means[2]),
+        f"{prefix}_start_var": float(variances[0]),
+        f"{prefix}_mid_var": float(variances[1]),
+        f"{prefix}_end_var": float(variances[2]),
+        f"{prefix}_ratio_mid_over_edges": float(means[1] / denominator) if denominator else np.nan,
+        f"{prefix}_diff_mean": float(np.nanmean(diff)) if diff.size else np.nan,
+        f"{prefix}_diff_var": float(np.nanvar(diff)) if diff.size else np.nan,
     }
 
 
@@ -125,6 +131,19 @@ def _features_for_signal(signal_data: Signal, start_seconds: float, end_seconds:
     return features
 
 
+def _paper_eda_trend_features_for_segment(segment: LabeledSegment) -> dict[str, float]:
+    if "EDA" in segment.dropped_signals:
+        return {}
+    eda_signal = segment.session.signals.get("EDA")
+    if eda_signal is None:
+        return {}
+    window = _signal_values_for_window(eda_signal, segment.start_seconds, segment.end_seconds)
+    column = window.columns[0] if not window.empty else None
+    values = window[column].to_numpy(dtype=float) if column else np.array([])
+    values = _safe_filter(values, eda_signal.sampling_rate, 1.9, "low")
+    return _eda_trend_features(values, eda_signal.sampling_rate, prefix="eda_paper_trend")
+
+
 def _window_bounds(start_seconds: float, end_seconds: float, window_seconds: float, overlap: float) -> list[tuple[float, float]]:
     duration = end_seconds - start_seconds
     if duration <= 0:
@@ -145,6 +164,7 @@ def _window_bounds(start_seconds: float, end_seconds: float, window_seconds: flo
 def features_for_segment(segment: LabeledSegment, window_seconds: float, overlap: float) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     rows: list[dict[str, object]] = []
     report_rows: list[dict[str, object]] = []
+    paper_eda_trend_features = _paper_eda_trend_features_for_segment(segment)
     for window_index, (start_seconds, end_seconds) in enumerate(
         _window_bounds(segment.start_seconds, segment.end_seconds, window_seconds, overlap)
     ):
@@ -157,6 +177,7 @@ def features_for_segment(segment: LabeledSegment, window_seconds: float, overlap
             "window_end_seconds": end_seconds,
             "stress_score": segment.stress_score,
         }
+        row.update(paper_eda_trend_features)
         for signal_name, signal_data in segment.session.signals.items():
             if signal_name in segment.dropped_signals:
                 report_rows.append(
