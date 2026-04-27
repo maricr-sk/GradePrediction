@@ -186,11 +186,11 @@ def evaluate_config(
         X_tr, X_val = X[train_idx], X[val_idx]
         y_tr, y_val = y[train_idx], y[val_idx]
         groups_tr = groups[train_idx]
-
+        
         search = _build_search(factory, param_dist)
-
-       fit_kwargs: dict = {"groups": groups_tr}
-       if uses_sample_weight:
+        
+        fit_kwargs: dict = {"groups": groups_tr}
+        if uses_sample_weight:
             sw_tr = compute_sample_weight("balanced", y_tr)
             fit_kwargs["sample_weight"] = sw_tr
 
@@ -389,13 +389,8 @@ def _jsonable_dict(d: dict) -> dict:
 
 
 def _pick_best_params(fold_records: list[dict]) -> dict:
-    from collections import Counter
-    all_params = [r["best_params"] for r in fold_records]
-    keys = all_params[0].keys()
-    return {
-        k: Counter(str(r[k]) for r in all_params).most_common(1)[0][0]
-        for k in keys
-    }
+    best = max(fold_records, key=lambda r: r["inner_best_f1_macro"])
+    return dict(best["best_params"])
 
 # ---------------------------------------------------------------------------
 # Top-level orchestration
@@ -481,6 +476,11 @@ def run_all() -> None:
                     "elapsed_s": float(time.time() - t0),
                     "model_path": str(model_path.relative_to(PROJECT_ROOT)),
                 }
+                
+                  # Save incrementally after each config
+                summary_path = REPORTS_DIR / "summary_partial.json"
+                with summary_path.open("w") as fh:
+                    json.dump(summary, fh, indent=2, default=_to_jsonable)
 
                 m = metrics
                 extras = ""
