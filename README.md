@@ -63,9 +63,9 @@ Source Dataset                    Target Dataset
   (feature extraction)              (same features)
         │                                  │
         ▼                                  │
-  train.py                               │
-  (model training +                      │
-   cross-validation)                     │
+  train.py                                 │
+  (model training +                        │
+   cross-validation)                       │
         │                                  │
         ▼                                  ▼
   Saved Model  ──────────────▶  Inference + Grade
