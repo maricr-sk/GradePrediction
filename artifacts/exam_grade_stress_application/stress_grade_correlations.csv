@@ -1,0 +1,385 @@
+model_id,display_name,target_mode,cv_family,scope,stress_metric,grade_metric,method,n,correlation,p_value
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,stress_ordinal_mean,grade_percent,spearman,30,0.4358778106056581,0.01605103090200823
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,stress_ordinal_mean,grade_percent,pearson,30,0.3922526469959646,0.032038653471796796
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,stress_ordinal_median,grade_percent,spearman,30,0.4760873541739372,0.007828079289110345
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,stress_ordinal_median,grade_percent,pearson,30,0.39983796223967216,0.02858341924554918
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,stress_low_fraction,grade_percent,spearman,30,-0.4358778106056581,0.01605103090200823
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,stress_low_fraction,grade_percent,pearson,30,-0.3922526469959646,0.032038653471796796
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,stress_medium_fraction,grade_percent,spearman,30,0.4358778106056581,0.01605103090200823
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,stress_medium_fraction,grade_percent,pearson,30,0.3922526469959646,0.032038653471796796
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,stress_high_fraction,grade_percent,spearman,30,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,stress_high_fraction,grade_percent,pearson,30,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,predicted_score_mean,grade_percent,spearman,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,predicted_score_mean,grade_percent,pearson,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,predicted_score_median,grade_percent,spearman,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,predicted_score_median,grade_percent,pearson,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,predicted_score_std,grade_percent,spearman,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,overall,predicted_score_std,grade_percent,pearson,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,stress_ordinal_mean,grade_percent,spearman,10,-0.31408282131950266,0.3768031578344551
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,stress_ordinal_mean,grade_percent,pearson,10,-0.2767085374273107,0.4389560829295875
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,stress_ordinal_median,grade_percent,spearman,10,0.058025885318565944,0.8734948923712951
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,stress_ordinal_median,grade_percent,pearson,10,0.019772733298509523,0.9567640521214611
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,stress_low_fraction,grade_percent,spearman,10,0.31408282131950266,0.3768031578344551
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,stress_low_fraction,grade_percent,pearson,10,0.27670853742731083,0.4389560829295875
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,stress_medium_fraction,grade_percent,spearman,10,-0.31408282131950266,0.3768031578344551
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,stress_medium_fraction,grade_percent,pearson,10,-0.2767085374273108,0.4389560829295875
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,stress_high_fraction,grade_percent,spearman,10,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,stress_high_fraction,grade_percent,pearson,10,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,predicted_score_mean,grade_percent,spearman,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,predicted_score_mean,grade_percent,pearson,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,predicted_score_median,grade_percent,spearman,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,predicted_score_median,grade_percent,pearson,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,predicted_score_std,grade_percent,spearman,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 1,predicted_score_std,grade_percent,pearson,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,stress_ordinal_mean,grade_percent,spearman,10,0.3707635675423255,0.29155082296355483
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,stress_ordinal_mean,grade_percent,pearson,10,0.28004902576359547,0.4332193623877239
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,stress_ordinal_median,grade_percent,spearman,10,0.35028472205202943,0.3210509363705846
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,stress_ordinal_median,grade_percent,pearson,10,0.24795638326843417,0.4897315384371469
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,stress_low_fraction,grade_percent,spearman,10,-0.3707635675423255,0.29155082296355483
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,stress_low_fraction,grade_percent,pearson,10,-0.28004902576359536,0.4332193623877243
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,stress_medium_fraction,grade_percent,spearman,10,0.3707635675423255,0.29155082296355483
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,stress_medium_fraction,grade_percent,pearson,10,0.28004902576359536,0.4332193623877243
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,stress_high_fraction,grade_percent,spearman,10,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,stress_high_fraction,grade_percent,pearson,10,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,predicted_score_mean,grade_percent,spearman,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,predicted_score_mean,grade_percent,pearson,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,predicted_score_median,grade_percent,spearman,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,predicted_score_median,grade_percent,pearson,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,predicted_score_std,grade_percent,spearman,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Midterm 2,predicted_score_std,grade_percent,pearson,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,stress_ordinal_mean,grade_percent,spearman,10,0.8007572173962101,0.005379107766972863
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,stress_ordinal_mean,grade_percent,pearson,10,0.7562690894272801,0.011366089116296982
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,stress_ordinal_median,grade_percent,spearman,10,0.8007572173962101,0.005379107766972863
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,stress_ordinal_median,grade_percent,pearson,10,0.7562690894272801,0.011366089116296982
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,stress_low_fraction,grade_percent,spearman,10,-0.8007572173962101,0.005379107766972863
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,stress_low_fraction,grade_percent,pearson,10,-0.7562690894272801,0.011366089116296982
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,stress_medium_fraction,grade_percent,spearman,10,0.8007572173962101,0.005379107766972863
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,stress_medium_fraction,grade_percent,pearson,10,0.7562690894272801,0.011366089116296982
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,stress_high_fraction,grade_percent,spearman,10,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,stress_high_fraction,grade_percent,pearson,10,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,predicted_score_mean,grade_percent,spearman,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,predicted_score_mean,grade_percent,pearson,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,predicted_score_median,grade_percent,spearman,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,predicted_score_median,grade_percent,pearson,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,predicted_score_std,grade_percent,spearman,0,,
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,Final,predicted_score_std,grade_percent,pearson,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,stress_ordinal_mean,grade_percent,spearman,30,0.5869058837180482,0.0006516215040572831
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,stress_ordinal_mean,grade_percent,pearson,30,0.4908180524049467,0.005888550286619404
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,stress_ordinal_median,grade_percent,spearman,30,0.5059677875321286,0.004336506543235133
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,stress_ordinal_median,grade_percent,pearson,30,0.48181555856155966,0.007017862524110803
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,stress_low_fraction,grade_percent,spearman,30,-0.5869058837180482,0.0006516215040572831
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,stress_low_fraction,grade_percent,pearson,30,-0.4908180524049466,0.005888550286619404
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,stress_medium_fraction,grade_percent,spearman,30,0.5869058837180482,0.0006516215040572831
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,stress_medium_fraction,grade_percent,pearson,30,0.4908180524049467,0.005888550286619404
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,stress_high_fraction,grade_percent,spearman,30,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,stress_high_fraction,grade_percent,pearson,30,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,predicted_score_mean,grade_percent,spearman,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,predicted_score_mean,grade_percent,pearson,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,predicted_score_median,grade_percent,spearman,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,predicted_score_median,grade_percent,pearson,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,predicted_score_std,grade_percent,spearman,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,overall,predicted_score_std,grade_percent,pearson,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,stress_ordinal_mean,grade_percent,spearman,10,0.1740776559556978,0.6305360755569764
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,stress_ordinal_mean,grade_percent,pearson,10,0.09886366649254757,0.7858371346468213
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,stress_ordinal_median,grade_percent,spearman,10,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,stress_ordinal_median,grade_percent,pearson,10,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,stress_low_fraction,grade_percent,spearman,10,-0.1740776559556978,0.6305360755569764
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,stress_low_fraction,grade_percent,pearson,10,-0.09886366649254755,0.7858371346468213
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,stress_medium_fraction,grade_percent,spearman,10,0.1740776559556978,0.6305360755569764
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,stress_medium_fraction,grade_percent,pearson,10,0.09886366649254757,0.7858371346468213
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,stress_high_fraction,grade_percent,spearman,10,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,stress_high_fraction,grade_percent,pearson,10,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,predicted_score_mean,grade_percent,spearman,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,predicted_score_mean,grade_percent,pearson,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,predicted_score_median,grade_percent,spearman,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,predicted_score_median,grade_percent,pearson,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,predicted_score_std,grade_percent,spearman,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 1,predicted_score_std,grade_percent,pearson,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,stress_ordinal_mean,grade_percent,spearman,10,0.6620374781576764,0.03703062915210418
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,stress_ordinal_mean,grade_percent,pearson,10,0.5951460218852429,0.06950959176966894
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,stress_ordinal_median,grade_percent,spearman,10,0.5692126733345477,0.0859026333110236
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,stress_ordinal_median,grade_percent,pearson,10,0.5644964470153713,0.0891276589898594
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,stress_low_fraction,grade_percent,spearman,10,-0.6620374781576764,0.03703062915210418
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,stress_low_fraction,grade_percent,pearson,10,-0.5951460218852429,0.06950959176966894
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,stress_medium_fraction,grade_percent,spearman,10,0.6620374781576764,0.03703062915210418
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,stress_medium_fraction,grade_percent,pearson,10,0.5951460218852428,0.06950959176966907
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,stress_high_fraction,grade_percent,spearman,10,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,stress_high_fraction,grade_percent,pearson,10,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,predicted_score_mean,grade_percent,spearman,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,predicted_score_mean,grade_percent,pearson,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,predicted_score_median,grade_percent,spearman,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,predicted_score_median,grade_percent,pearson,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,predicted_score_std,grade_percent,spearman,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Midterm 2,predicted_score_std,grade_percent,pearson,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,stress_ordinal_mean,grade_percent,spearman,10,0.780181113834921,0.007759500785795749
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,stress_ordinal_mean,grade_percent,pearson,10,0.6840207664492062,0.029154730270585807
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,stress_ordinal_median,grade_percent,spearman,10,0.8007572173962101,0.005379107766972863
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,stress_ordinal_median,grade_percent,pearson,10,0.7562690894272801,0.011366089116296982
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,stress_low_fraction,grade_percent,spearman,10,-0.780181113834921,0.007759500785795749
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,stress_low_fraction,grade_percent,pearson,10,-0.6840207664492063,0.029154730270585807
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,stress_medium_fraction,grade_percent,spearman,10,0.780181113834921,0.007759500785795749
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,stress_medium_fraction,grade_percent,pearson,10,0.6840207664492062,0.029154730270585807
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,stress_high_fraction,grade_percent,spearman,10,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,stress_high_fraction,grade_percent,pearson,10,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,predicted_score_mean,grade_percent,spearman,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,predicted_score_mean,grade_percent,pearson,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,predicted_score_median,grade_percent,spearman,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,predicted_score_median,grade_percent,pearson,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,predicted_score_std,grade_percent,spearman,0,,
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,Final,predicted_score_std,grade_percent,pearson,0,,
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,stress_ordinal_mean,grade_percent,spearman,30,0.43630163904961095,0.015936763216100318
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,stress_ordinal_mean,grade_percent,pearson,30,0.27819401909705305,0.136605880244
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,stress_ordinal_median,grade_percent,spearman,30,0.4404596244885643,0.0148511393196973
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,stress_ordinal_median,grade_percent,pearson,30,0.2767748059843696,0.13870157348859385
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,stress_low_fraction,grade_percent,spearman,30,-0.3148954592076917,0.09009574613682136
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,stress_low_fraction,grade_percent,pearson,30,-0.21655641137614037,0.25037800969911894
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,stress_medium_fraction,grade_percent,spearman,30,-0.0874460149163505,0.6458811234715304
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,stress_medium_fraction,grade_percent,pearson,30,-0.050764007216358285,0.7899288846998221
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,stress_high_fraction,grade_percent,spearman,30,0.36018373240159085,0.05056324552668188
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,stress_high_fraction,grade_percent,pearson,30,0.21520137784388804,0.2534269399927821
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,predicted_score_mean,grade_percent,spearman,30,0.555296106643894,0.0014461134374709008
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,predicted_score_mean,grade_percent,pearson,30,0.400131101025635,0.028456236083773533
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,predicted_score_median,grade_percent,spearman,30,0.5524004590761561,0.0015496343430936477
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,predicted_score_median,grade_percent,pearson,30,0.4043087169642504,0.026693225796269884
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,predicted_score_std,grade_percent,spearman,30,-0.013141785115118229,0.9450494948397055
+fixed_regressor,Best fixed regressor,regression,subject_grouped,overall,predicted_score_std,grade_percent,pearson,30,-0.003973770344996547,0.9833729455672799
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,stress_ordinal_mean,grade_percent,spearman,10,,
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,stress_ordinal_mean,grade_percent,pearson,10,,
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,stress_ordinal_median,grade_percent,spearman,10,,
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,stress_ordinal_median,grade_percent,pearson,10,,
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,stress_low_fraction,grade_percent,spearman,10,,
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,stress_low_fraction,grade_percent,pearson,10,,
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,stress_medium_fraction,grade_percent,spearman,10,,
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,stress_medium_fraction,grade_percent,pearson,10,,
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,stress_high_fraction,grade_percent,spearman,10,,
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,stress_high_fraction,grade_percent,pearson,10,,
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,predicted_score_mean,grade_percent,spearman,10,-0.01818181818181818,0.9602404181286242
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,predicted_score_mean,grade_percent,pearson,10,-0.2221872354876713,0.5372572126760333
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,predicted_score_median,grade_percent,spearman,10,-0.06666666666666665,0.8548130882487427
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,predicted_score_median,grade_percent,pearson,10,-0.20752396251860575,0.5650916109845985
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,predicted_score_std,grade_percent,spearman,10,0.12727272727272726,0.7260570147627894
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 1,predicted_score_std,grade_percent,pearson,10,-0.3201032555679514,0.3672200264321921
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,stress_ordinal_mean,grade_percent,spearman,10,0.19654237632806024,0.5862901378932242
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,stress_ordinal_mean,grade_percent,pearson,10,0.06906574154201683,0.8496372995583414
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,stress_ordinal_median,grade_percent,spearman,10,0.25469111206901013,0.47761843103496954
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,stress_ordinal_median,grade_percent,pearson,10,0.07210079229791347,0.8430968763651828
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,stress_low_fraction,grade_percent,spearman,10,-0.23352314803468627,0.5161256908002146
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,stress_low_fraction,grade_percent,pearson,10,-0.10375479867260717,0.7754639137555588
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,stress_medium_fraction,grade_percent,spearman,10,0.05931162883798866,0.870711272439841
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,stress_medium_fraction,grade_percent,pearson,10,0.043101968549819736,0.9058894104280654
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,stress_high_fraction,grade_percent,spearman,10,0.12812776229973816,0.7242766451691551
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,stress_high_fraction,grade_percent,pearson,10,0.022239904670126986,0.9513742642306653
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,predicted_score_mean,grade_percent,spearman,10,0.47561859798890127,0.16471614517440158
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,predicted_score_mean,grade_percent,pearson,10,0.4571000619103659,0.18412625595414617
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,predicted_score_median,grade_percent,spearman,10,0.47561859798890127,0.16471614517440158
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,predicted_score_median,grade_percent,pearson,10,0.4572689894652052,0.18394338325741172
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,predicted_score_std,grade_percent,spearman,10,-0.07926976633148354,0.8276828935177832
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Midterm 2,predicted_score_std,grade_percent,pearson,10,-0.005393420766684467,0.9882022352619029
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,stress_ordinal_mean,grade_percent,spearman,10,0.7867238667180843,0.006934950283190739
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,stress_ordinal_mean,grade_percent,pearson,10,0.6393124288822347,0.04656550491552975
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,stress_ordinal_median,grade_percent,spearman,10,0.7136240321480626,0.02047066241759647
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,stress_ordinal_median,grade_percent,pearson,10,0.623286041153431,0.054194779270989986
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,stress_low_fraction,grade_percent,spearman,10,-0.43519413988924455,0.20874863008758834
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,stress_low_fraction,grade_percent,pearson,10,-0.42562120846837626,0.22007429704317344
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,stress_medium_fraction,grade_percent,spearman,10,-0.32971917375597026,0.35216866082127446
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,stress_medium_fraction,grade_percent,pearson,10,-0.2633108783070168,0.46230866745339844
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,stress_high_fraction,grade_percent,spearman,10,0.7882446161046373,0.006752598736627052
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,stress_high_fraction,grade_percent,pearson,10,0.6314186355658313,0.05022710463200183
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,predicted_score_mean,grade_percent,spearman,10,0.7818181818181817,0.00754700778106788
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,predicted_score_mean,grade_percent,pearson,10,0.582926743358432,0.07695405186980792
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,predicted_score_median,grade_percent,spearman,10,0.7818181818181817,0.00754700778106788
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,predicted_score_median,grade_percent,pearson,10,0.5865665889002283,0.074684958862326
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,predicted_score_std,grade_percent,spearman,10,0.01818181818181818,0.9602404181286242
+fixed_regressor,Best fixed regressor,regression,subject_grouped,Final,predicted_score_std,grade_percent,pearson,10,0.05515072934092287,0.8797240561229434
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,stress_ordinal_mean,grade_percent,spearman,30,0.2524450621914508,0.17834650448163758
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,stress_ordinal_mean,grade_percent,pearson,30,0.4054902765450893,0.026211096772228184
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,stress_ordinal_median,grade_percent,spearman,30,0.4113208961040161,0.023934933325547855
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,stress_ordinal_median,grade_percent,pearson,30,0.47859938928555007,0.007463523333053462
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,stress_low_fraction,grade_percent,spearman,30,-0.3586670851226718,0.05161413302983617
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,stress_low_fraction,grade_percent,pearson,30,-0.47739016180731936,0.007637173999818682
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,stress_medium_fraction,grade_percent,spearman,30,0.45754265049632725,0.011014694622596586
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,stress_medium_fraction,grade_percent,pearson,30,0.47765460917170793,0.007598908744182907
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,stress_high_fraction,grade_percent,spearman,30,0.06393999774397352,0.7371149007505372
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,stress_high_fraction,grade_percent,pearson,30,0.05417872810568419,0.7761432564667416
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,predicted_score_mean,grade_percent,spearman,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,predicted_score_mean,grade_percent,pearson,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,predicted_score_median,grade_percent,spearman,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,predicted_score_median,grade_percent,pearson,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,predicted_score_std,grade_percent,spearman,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,overall,predicted_score_std,grade_percent,pearson,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,stress_ordinal_mean,grade_percent,spearman,10,-0.5215116512688716,0.12211083031892082
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,stress_ordinal_mean,grade_percent,pearson,10,-0.3452947907383224,0.32846524307102054
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,stress_ordinal_median,grade_percent,spearman,10,-0.2901294265928297,0.4161202535070595
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,stress_ordinal_median,grade_percent,pearson,10,-0.2570455328806237,0.4734149084736903
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,stress_low_fraction,grade_percent,spearman,10,0.2901294265928297,0.4161202535070595
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,stress_low_fraction,grade_percent,pearson,10,0.17795459968658564,0.6228193677181104
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,stress_medium_fraction,grade_percent,spearman,10,0.36199044029251076,0.3040046620233935
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,stress_medium_fraction,grade_percent,pearson,10,0.31026560020651084,0.38294225125882464
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,stress_high_fraction,grade_percent,spearman,10,-0.4846990641204805,0.15566725143921847
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,stress_high_fraction,grade_percent,pearson,10,-0.3309549460597819,0.35025731052172837
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,predicted_score_mean,grade_percent,spearman,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,predicted_score_mean,grade_percent,pearson,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,predicted_score_median,grade_percent,spearman,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,predicted_score_median,grade_percent,pearson,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,predicted_score_std,grade_percent,spearman,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 1,predicted_score_std,grade_percent,pearson,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,stress_ordinal_mean,grade_percent,spearman,10,0.3536651113250804,0.31607819910741497
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,stress_ordinal_mean,grade_percent,pearson,10,0.4458599800437717,0.19653501896088707
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,stress_ordinal_median,grade_percent,spearman,10,0.502404385451198,0.13890505475228168
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,stress_ordinal_median,grade_percent,pearson,10,0.596150453390065,0.06891944765116499
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,stress_low_fraction,grade_percent,spearman,10,-0.3765503839729282,0.2834885423988575
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,stress_low_fraction,grade_percent,pearson,10,-0.47600566388660304,0.16432414424121317
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,stress_medium_fraction,grade_percent,spearman,10,0.3292744139923163,0.3528578492857881
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,stress_medium_fraction,grade_percent,pearson,10,0.38997361404512315,0.26525741933355707
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,stress_high_fraction,grade_percent,spearman,10,0.27758415545386667,0.43744900457359825
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,stress_high_fraction,grade_percent,pearson,10,0.2725518770824509,0.4461426626959103
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,predicted_score_mean,grade_percent,spearman,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,predicted_score_mean,grade_percent,pearson,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,predicted_score_median,grade_percent,spearman,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,predicted_score_median,grade_percent,pearson,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,predicted_score_std,grade_percent,spearman,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Midterm 2,predicted_score_std,grade_percent,pearson,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,stress_ordinal_mean,grade_percent,spearman,10,0.5068267647393445,0.13489907456747682
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,stress_ordinal_mean,grade_percent,pearson,10,0.6057524250648653,0.06344248264851433
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,stress_ordinal_median,grade_percent,spearman,10,0.6457765999379484,0.04370335583099411
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,stress_ordinal_median,grade_percent,pearson,10,0.6532174875294614,0.040557618663045115
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,stress_low_fraction,grade_percent,spearman,10,-0.5068267647393445,0.13489907456747682
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,stress_low_fraction,grade_percent,pearson,10,-0.5958539996974689,0.06909328469867518
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,stress_medium_fraction,grade_percent,spearman,10,0.5068267647393445,0.13489907456747682
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,stress_medium_fraction,grade_percent,pearson,10,0.5854063756927367,0.07540346108786117
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,stress_high_fraction,grade_percent,spearman,10,0.40618119722996154,0.2441286818964913
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,stress_high_fraction,grade_percent,pearson,10,0.32009528901340695,0.3672326265582086
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,predicted_score_mean,grade_percent,spearman,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,predicted_score_mean,grade_percent,pearson,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,predicted_score_median,grade_percent,spearman,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,predicted_score_median,grade_percent,pearson,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,predicted_score_std,grade_percent,spearman,0,,
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,Final,predicted_score_std,grade_percent,pearson,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,stress_ordinal_mean,grade_percent,spearman,30,0.29001032251572273,0.12004584960458198
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,stress_ordinal_mean,grade_percent,pearson,30,0.4003154476897405,0.028376490372394498
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,stress_ordinal_median,grade_percent,spearman,30,0.43972053406916256,0.015039479523975274
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,stress_ordinal_median,grade_percent,pearson,30,0.40377737290130533,0.026912384025978228
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,stress_low_fraction,grade_percent,spearman,30,-0.3722213309014336,0.04281062408817335
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,stress_low_fraction,grade_percent,pearson,30,-0.4175177506503167,0.02169598412720853
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,stress_medium_fraction,grade_percent,spearman,30,0.38663849071185075,0.0348077705690253
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,stress_medium_fraction,grade_percent,pearson,30,0.4107378289458409,0.024154996632816728
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,stress_high_fraction,grade_percent,spearman,30,0.09309242104308123,0.6246384795504138
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,stress_high_fraction,grade_percent,pearson,30,0.033297927352286226,0.8613320227743626
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,predicted_score_mean,grade_percent,spearman,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,predicted_score_mean,grade_percent,pearson,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,predicted_score_median,grade_percent,spearman,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,predicted_score_median,grade_percent,pearson,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,predicted_score_std,grade_percent,spearman,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,overall,predicted_score_std,grade_percent,pearson,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,stress_ordinal_mean,grade_percent,spearman,10,-0.043249941342306836,0.9055675268093264
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,stress_ordinal_mean,grade_percent,pearson,10,-0.10351325342237819,0.7759754517420384
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,stress_ordinal_median,grade_percent,spearman,10,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,stress_ordinal_median,grade_percent,pearson,10,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,stress_low_fraction,grade_percent,spearman,10,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,stress_low_fraction,grade_percent,pearson,10,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,stress_medium_fraction,grade_percent,spearman,10,0.043249941342306836,0.9055675268093264
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,stress_medium_fraction,grade_percent,pearson,10,0.10351325342237816,0.7759754517420384
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,stress_high_fraction,grade_percent,spearman,10,-0.043249941342306836,0.9055675268093264
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,stress_high_fraction,grade_percent,pearson,10,-0.10351325342237819,0.7759754517420384
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,predicted_score_mean,grade_percent,spearman,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,predicted_score_mean,grade_percent,pearson,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,predicted_score_median,grade_percent,spearman,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,predicted_score_median,grade_percent,pearson,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,predicted_score_std,grade_percent,spearman,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 1,predicted_score_std,grade_percent,pearson,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,stress_ordinal_mean,grade_percent,spearman,10,0.24850632353310256,0.4887375039719816
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,stress_ordinal_mean,grade_percent,pearson,10,0.3799661473731264,0.2787868173392736
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,stress_ordinal_median,grade_percent,spearman,10,0.3064991317955257,0.38904722253039453
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,stress_ordinal_median,grade_percent,pearson,10,0.3139022298823793,0.37709249914272563
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,stress_low_fraction,grade_percent,spearman,10,-0.292708079638678,0.41179799530989974
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,stress_low_fraction,grade_percent,pearson,10,-0.39108022859345126,0.26378393277528656
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,stress_medium_fraction,grade_percent,spearman,10,0.2925454188427663,0.41207001244872726
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,stress_medium_fraction,grade_percent,pearson,10,0.34583560284300335,0.3276574356338088
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,stress_high_fraction,grade_percent,spearman,10,0.0,1.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,stress_high_fraction,grade_percent,pearson,10,0.12485746958906965,0.7310924692781405
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,predicted_score_mean,grade_percent,spearman,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,predicted_score_mean,grade_percent,pearson,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,predicted_score_median,grade_percent,spearman,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,predicted_score_median,grade_percent,pearson,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,predicted_score_std,grade_percent,spearman,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Midterm 2,predicted_score_std,grade_percent,pearson,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,stress_ordinal_mean,grade_percent,spearman,10,0.4785439676814754,0.16176734882388316
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,stress_ordinal_mean,grade_percent,pearson,10,0.6001582273496414,0.0665973064820741
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,stress_ordinal_median,grade_percent,spearman,10,0.6457765999379484,0.04370335583099411
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,stress_ordinal_median,grade_percent,pearson,10,0.6532174875294614,0.040557618663045115
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,stress_low_fraction,grade_percent,spearman,10,-0.4785439676814754,0.16176734882388316
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,stress_low_fraction,grade_percent,pearson,10,-0.5951109414695734,0.06953026229339761
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,stress_medium_fraction,grade_percent,spearman,10,0.4785439676814754,0.16176734882388316
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,stress_medium_fraction,grade_percent,pearson,10,0.5899172689342234,0.07263493255680765
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,stress_high_fraction,grade_percent,spearman,10,0.40618119722996154,0.2441286818964913
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,stress_high_fraction,grade_percent,pearson,10,0.3200952890134069,0.3672326265582091
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,predicted_score_mean,grade_percent,spearman,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,predicted_score_mean,grade_percent,pearson,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,predicted_score_median,grade_percent,spearman,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,predicted_score_median,grade_percent,pearson,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,predicted_score_std,grade_percent,spearman,0,,
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,Final,predicted_score_std,grade_percent,pearson,0,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,stress_ordinal_mean,grade_percent,spearman,30,-0.12230179020151377,0.5196827965846946
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,stress_ordinal_mean,grade_percent,pearson,30,-0.10345402552349409,0.5864229471325302
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,stress_ordinal_median,grade_percent,spearman,30,-0.1313916406078155,0.48887970114333384
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,stress_ordinal_median,grade_percent,pearson,30,-0.14246679495011724,0.4526472125855453
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,stress_low_fraction,grade_percent,spearman,30,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,stress_low_fraction,grade_percent,pearson,30,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,stress_medium_fraction,grade_percent,spearman,30,0.12230179020151377,0.5196827965846946
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,stress_medium_fraction,grade_percent,pearson,30,0.10345402552349406,0.5864229471325302
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,stress_high_fraction,grade_percent,spearman,30,-0.12230179020151377,0.5196827965846946
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,stress_high_fraction,grade_percent,pearson,30,-0.10345402552349403,0.5864229471325302
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,predicted_score_mean,grade_percent,spearman,30,0.16995223801415607,0.369255196037755
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,predicted_score_mean,grade_percent,pearson,30,0.06971823085942266,0.7143035097321574
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,predicted_score_median,grade_percent,spearman,30,0.1499054471605859,0.42914209189357905
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,predicted_score_median,grade_percent,pearson,30,0.06500565380394531,0.7328907280473438
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,predicted_score_std,grade_percent,spearman,30,-0.3015928312859336,0.10530335166904638
+quantile_regressor,Best quantile regressor,regression,subject_grouped,overall,predicted_score_std,grade_percent,pearson,30,-0.19749006668350375,0.29552327450045324
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,stress_ordinal_mean,grade_percent,spearman,10,-0.5222329678670935,0.12150291881711323
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,stress_ordinal_mean,grade_percent,pearson,10,-0.5734092656567761,0.0830968053037173
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,stress_ordinal_median,grade_percent,spearman,10,-0.5222329678670935,0.12150291881711323
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,stress_ordinal_median,grade_percent,pearson,10,-0.5734092656567761,0.0830968053037173
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,stress_low_fraction,grade_percent,spearman,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,stress_low_fraction,grade_percent,pearson,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,stress_medium_fraction,grade_percent,spearman,10,0.5222329678670935,0.12150291881711323
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,stress_medium_fraction,grade_percent,pearson,10,0.573409265656776,0.0830968053037173
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,stress_high_fraction,grade_percent,spearman,10,-0.5222329678670935,0.12150291881711323
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,stress_high_fraction,grade_percent,pearson,10,-0.573409265656776,0.0830968053037173
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,predicted_score_mean,grade_percent,spearman,10,-0.1515151515151515,0.6760651759978539
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,predicted_score_mean,grade_percent,pearson,10,-0.4909318514455395,0.14963390379876182
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,predicted_score_median,grade_percent,spearman,10,-0.23636363636363633,0.5108853175152
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,predicted_score_median,grade_percent,pearson,10,-0.4841772888248487,0.15617888636291125
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,predicted_score_std,grade_percent,spearman,10,-0.28484848484848485,0.4250381548921453
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 1,predicted_score_std,grade_percent,pearson,10,-0.12884781359285094,0.7227782634526003
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,stress_ordinal_mean,grade_percent,spearman,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,stress_ordinal_mean,grade_percent,pearson,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,stress_ordinal_median,grade_percent,spearman,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,stress_ordinal_median,grade_percent,pearson,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,stress_low_fraction,grade_percent,spearman,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,stress_low_fraction,grade_percent,pearson,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,stress_medium_fraction,grade_percent,spearman,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,stress_medium_fraction,grade_percent,pearson,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,stress_high_fraction,grade_percent,spearman,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,stress_high_fraction,grade_percent,pearson,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,predicted_score_mean,grade_percent,spearman,10,0.018293022999573125,0.9599974002377396
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,predicted_score_mean,grade_percent,pearson,10,0.09474118986524183,0.7946038713921233
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,predicted_score_median,grade_percent,spearman,10,0.018293022999573125,0.9599974002377396
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,predicted_score_median,grade_percent,pearson,10,0.09080809467815704,0.8029872340051363
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,predicted_score_std,grade_percent,spearman,10,-0.10366046366424772,0.7756636846367881
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Midterm 2,predicted_score_std,grade_percent,pearson,10,0.03267047052292145,0.9286095775148808
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,stress_ordinal_mean,grade_percent,spearman,10,0.1740776559556978,0.6305360755569764
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,stress_ordinal_mean,grade_percent,pearson,10,0.09028328664480709,0.8041072462225822
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,stress_ordinal_median,grade_percent,spearman,10,0.1740776559556978,0.6305360755569764
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,stress_ordinal_median,grade_percent,pearson,10,0.09028328664480709,0.8041072462225822
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,stress_low_fraction,grade_percent,spearman,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,stress_low_fraction,grade_percent,pearson,10,,
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,stress_medium_fraction,grade_percent,spearman,10,-0.1740776559556978,0.6305360755569764
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,stress_medium_fraction,grade_percent,pearson,10,-0.09028328664480707,0.8041072462225822
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,stress_high_fraction,grade_percent,spearman,10,0.1740776559556978,0.6305360755569764
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,stress_high_fraction,grade_percent,pearson,10,0.09028328664480709,0.8041072462225822
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,predicted_score_mean,grade_percent,spearman,10,0.7939393939393938,0.0060999233136969115
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,predicted_score_mean,grade_percent,pearson,10,0.446692221323238,0.1955999777572971
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,predicted_score_median,grade_percent,spearman,10,0.7939393939393938,0.0060999233136969115
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,predicted_score_median,grade_percent,pearson,10,0.44365171357660804,0.19902866549994996
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,predicted_score_std,grade_percent,spearman,10,-0.23636363636363633,0.5108853175152
+quantile_regressor,Best quantile regressor,regression,subject_grouped,Final,predicted_score_std,grade_percent,pearson,10,-0.5969721789626613,0.06843909031908374

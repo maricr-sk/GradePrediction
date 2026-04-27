@@ -1,0 +1,181 @@
+model_id,display_name,target_mode,cv_family,bundle_cv_mode,binning_mode,subject,exam,n_windows,stress_ordinal_mean,stress_ordinal_median,stress_low_fraction,stress_medium_fraction,stress_high_fraction,predicted_score_mean,predicted_score_median,predicted_score_std,grade_raw,grade_denominator,grade_percent
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S01,Final,779,2.0,2.0,0.0,1.0,0.0,,,,182.0,200.0,91.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S01,Midterm 1,372,2.0,2.0,0.0,1.0,0.0,,,,78.0,100.0,78.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S01,Midterm 2,371,2.0,2.0,0.0,1.0,0.0,,,,82.0,100.0,82.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S02,Final,844,2.0,2.0,0.0,1.0,0.0,,,,180.0,200.0,90.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S02,Midterm 1,399,2.0,2.0,0.0,1.0,0.0,,,,82.0,100.0,82.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S02,Midterm 2,462,2.0,2.0,0.0,1.0,0.0,,,,85.0,100.0,85.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S03,Final,860,2.0,2.0,0.0,1.0,0.0,,,,188.0,200.0,94.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S03,Midterm 1,407,1.307125307125307,1.0,0.6928746928746928,0.3071253071253071,0.0,,,,77.0,100.0,77.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S03,Midterm 2,341,2.0,2.0,0.0,1.0,0.0,,,,90.0,100.0,90.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S04,Final,530,1.0,1.0,1.0,0.0,0.0,,,,149.0,200.0,74.5
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S04,Midterm 1,389,1.9974293059125965,2.0,0.002570694087403599,0.9974293059125964,0.0,,,,75.0,100.0,75.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S04,Midterm 2,446,1.0134529147982063,1.0,0.9865470852017937,0.013452914798206279,0.0,,,,77.0,100.0,77.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S05,Final,508,2.0,2.0,0.0,1.0,0.0,,,,157.0,200.0,78.5
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S05,Midterm 1,400,2.0,2.0,0.0,1.0,0.0,,,,67.0,100.0,67.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S05,Midterm 2,400,2.0,2.0,0.0,1.0,0.0,,,,77.0,100.0,77.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S06,Final,797,1.0,1.0,1.0,0.0,0.0,,,,175.0,200.0,87.5
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S06,Midterm 1,371,2.0,2.0,0.0,1.0,0.0,,,,71.0,100.0,71.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S06,Midterm 2,472,1.0,1.0,1.0,0.0,0.0,,,,64.0,100.0,64.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S07,Final,654,1.0,1.0,1.0,0.0,0.0,,,,110.0,200.0,55.00000000000001
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S07,Midterm 1,412,2.0,2.0,0.0,1.0,0.0,,,,64.0,100.0,64.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S07,Midterm 2,360,1.0138888888888888,1.0,0.9861111111111112,0.013888888888888888,0.0,,,,33.0,100.0,33.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S08,Final,596,2.0,2.0,0.0,1.0,0.0,,,,184.0,200.0,92.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S08,Midterm 1,359,1.626740947075209,2.0,0.3732590529247911,0.6267409470752089,0.0,,,,92.0,100.0,92.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S08,Midterm 2,332,1.1686746987951808,1.0,0.8313253012048193,0.1686746987951807,0.0,,,,88.0,100.0,88.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S09,Final,473,1.0,1.0,1.0,0.0,0.0,,,,126.0,200.0,63.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S09,Midterm 1,422,1.9454976303317535,2.0,0.054502369668246446,0.9454976303317536,0.0,,,,80.0,100.0,80.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S09,Midterm 2,414,2.0,2.0,0.0,1.0,0.0,,,,39.0,100.0,39.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S10,Final,769,1.0,1.0,1.0,0.0,0.0,,,,116.0,200.0,57.99999999999999
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S10,Midterm 1,389,2.0,2.0,0.0,1.0,0.0,,,,89.0,100.0,89.0
+fixed_classifier,Best fixed classifier,classifier,subject_grouped,subject_grouped,fixed,S10,Midterm 2,433,1.3163972286374135,1.0,0.6836027713625866,0.3163972286374134,0.0,,,,64.0,100.0,64.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S01,Final,779,2.0,2.0,0.0,1.0,0.0,,,,182.0,200.0,91.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S01,Midterm 1,372,2.0,2.0,0.0,1.0,0.0,,,,78.0,100.0,78.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S01,Midterm 2,371,2.0,2.0,0.0,1.0,0.0,,,,82.0,100.0,82.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S02,Final,844,2.0,2.0,0.0,1.0,0.0,,,,180.0,200.0,90.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S02,Midterm 1,399,2.0,2.0,0.0,1.0,0.0,,,,82.0,100.0,82.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S02,Midterm 2,462,2.0,2.0,0.0,1.0,0.0,,,,85.0,100.0,85.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S03,Final,860,2.0,2.0,0.0,1.0,0.0,,,,188.0,200.0,94.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S03,Midterm 1,407,2.0,2.0,0.0,1.0,0.0,,,,77.0,100.0,77.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S03,Midterm 2,341,2.0,2.0,0.0,1.0,0.0,,,,90.0,100.0,90.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S04,Final,530,1.0,1.0,1.0,0.0,0.0,,,,149.0,200.0,74.5
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S04,Midterm 1,389,1.5964010282776349,2.0,0.40359897172236503,0.596401028277635,0.0,,,,75.0,100.0,75.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S04,Midterm 2,446,1.9865470852017937,2.0,0.013452914798206279,0.9865470852017937,0.0,,,,77.0,100.0,77.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S05,Final,508,2.0,2.0,0.0,1.0,0.0,,,,157.0,200.0,78.5
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S05,Midterm 1,400,2.0,2.0,0.0,1.0,0.0,,,,67.0,100.0,67.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S05,Midterm 2,400,2.0,2.0,0.0,1.0,0.0,,,,77.0,100.0,77.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S06,Final,797,1.0037641154328734,1.0,0.9962358845671268,0.0037641154328732747,0.0,,,,175.0,200.0,87.5
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S06,Midterm 1,371,2.0,2.0,0.0,1.0,0.0,,,,71.0,100.0,71.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S06,Midterm 2,472,1.0,1.0,1.0,0.0,0.0,,,,64.0,100.0,64.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S07,Final,654,1.0,1.0,1.0,0.0,0.0,,,,110.0,200.0,55.00000000000001
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S07,Midterm 1,412,2.0,2.0,0.0,1.0,0.0,,,,64.0,100.0,64.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S07,Midterm 2,360,1.0,1.0,1.0,0.0,0.0,,,,33.0,100.0,33.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S08,Final,596,2.0,2.0,0.0,1.0,0.0,,,,184.0,200.0,92.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S08,Midterm 1,359,2.0,2.0,0.0,1.0,0.0,,,,92.0,100.0,92.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S08,Midterm 2,332,2.0,2.0,0.0,1.0,0.0,,,,88.0,100.0,88.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S09,Final,473,1.0,1.0,1.0,0.0,0.0,,,,126.0,200.0,63.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S09,Midterm 1,422,2.0,2.0,0.0,1.0,0.0,,,,80.0,100.0,80.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S09,Midterm 2,414,2.0,2.0,0.0,1.0,0.0,,,,39.0,100.0,39.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S10,Final,769,1.378413524057217,1.0,0.6215864759427828,0.3784135240572172,0.0,,,,116.0,200.0,57.99999999999999
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S10,Midterm 1,389,2.0,2.0,0.0,1.0,0.0,,,,89.0,100.0,89.0
+fixed_random_window_classifier,Best fixed random-window classifier,classifier,random_window_inflated,random_window,fixed,S10,Midterm 2,433,1.697459584295612,2.0,0.302540415704388,0.6974595842956121,0.0,,,,64.0,100.0,64.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S01,Final,779,2.998716302952503,3.0,0.0,0.0012836970474967907,0.9987163029525032,6.171579666624604,6.196404083978505,0.06486389189283405,182.0,200.0,91.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S01,Midterm 1,372,2.0,2.0,0.0,1.0,0.0,4.862839592697791,4.855707159741956,0.040656399745654485,78.0,100.0,78.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S01,Midterm 2,371,2.0,2.0,0.0,1.0,0.0,5.525122179450223,5.513135404618603,0.04287262942067746,82.0,100.0,82.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S02,Final,844,2.0,2.0,0.0,1.0,0.0,5.861139160689309,5.886786257099013,0.056476185953015984,180.0,200.0,90.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S02,Midterm 1,399,2.0,2.0,0.0,1.0,0.0,5.133322067248672,5.133820279372289,0.05052531861701603,82.0,100.0,82.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S02,Midterm 2,462,3.0,3.0,0.0,0.0,1.0,6.2794115044875625,6.276759997637173,0.0381857266103042,85.0,100.0,85.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S03,Final,860,3.0,3.0,0.0,0.0,1.0,6.182973172818416,6.215166878581035,0.044868385094006404,188.0,200.0,94.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S03,Midterm 1,407,2.0,2.0,0.0,1.0,0.0,4.73130977641808,4.72064638581348,0.0404107295931904,77.0,100.0,77.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S03,Midterm 2,341,2.0,2.0,0.0,1.0,0.0,5.779095903935762,5.759838114119387,0.0387464569841707,90.0,100.0,90.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S04,Final,530,1.0,1.0,1.0,0.0,0.0,1.0236744249408405,1.0382200251194411,0.04026147637890958,149.0,200.0,74.5
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S04,Midterm 1,389,2.0,2.0,0.0,1.0,0.0,5.2905061974475025,5.262172447790321,0.08341865869026023,75.0,100.0,75.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S04,Midterm 2,446,2.0,2.0,0.0,1.0,0.0,5.1646227120815,5.166499401764291,0.06110952617567613,77.0,100.0,77.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S05,Final,508,2.8011811023622046,3.0,0.0,0.19881889763779528,0.8011811023622047,6.007281818420557,6.013329715917994,0.016984534576175686,157.0,200.0,78.5
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S05,Midterm 1,400,2.0,2.0,0.0,1.0,0.0,4.924653727232465,4.91767630772572,0.0393112537518718,67.0,100.0,67.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S05,Midterm 2,400,2.0,2.0,0.0,1.0,0.0,5.263763617988924,5.246856264303052,0.0363055309200354,77.0,100.0,77.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S06,Final,797,2.0,2.0,0.0,1.0,0.0,3.2104553022793842,3.26949867377186,0.0660248033170263,175.0,200.0,87.5
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S06,Midterm 1,371,2.0,2.0,0.0,1.0,0.0,4.920000725672181,4.91100461299427,0.04026747983701687,71.0,100.0,71.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S06,Midterm 2,472,1.0,1.0,1.0,0.0,0.0,2.5992541952748773,2.6143747200188443,0.05552089294354284,64.0,100.0,64.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S07,Final,654,2.0,2.0,0.0,1.0,0.0,4.412606981911464,4.422020851474421,0.04339869946779753,110.0,200.0,55.00000000000001
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S07,Midterm 1,412,2.0,2.0,0.0,1.0,0.0,5.284072493846107,5.267358191451347,0.07553469539294663,64.0,100.0,64.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S07,Midterm 2,360,2.0,2.0,0.0,1.0,0.0,3.064938881650484,3.060667240458388,0.038306858467554605,33.0,100.0,33.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S08,Final,596,3.0,3.0,0.0,0.0,1.0,6.135137180917747,6.137701966908824,0.029782038061531985,184.0,200.0,92.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S08,Midterm 1,359,2.0,2.0,0.0,1.0,0.0,4.981005724751694,4.969703458696528,0.04398599221781452,92.0,100.0,92.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S08,Midterm 2,332,2.9789156626506026,3.0,0.0,0.02108433734939759,0.9789156626506024,6.071323461186918,6.058028104645171,0.04206828444216846,88.0,100.0,88.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S09,Final,473,2.0,2.0,0.0,1.0,0.0,3.1248554580747787,3.128701892850114,0.04555573474041572,126.0,200.0,63.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S09,Midterm 1,422,2.0,2.0,0.0,1.0,0.0,5.1301004450069225,5.134307952366424,0.056248946875596256,80.0,100.0,80.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S09,Midterm 2,414,3.0,3.0,0.0,0.0,1.0,6.420203686366287,6.4103540887982815,0.04434544206633031,39.0,100.0,39.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S10,Final,769,1.0,1.0,1.0,0.0,0.0,2.7525911605197093,2.783590738185235,0.05947183886341935,116.0,200.0,57.99999999999999
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S10,Midterm 1,389,2.0,2.0,0.0,1.0,0.0,4.936700162595676,4.9355008048543665,0.04263989476415778,89.0,100.0,89.0
+fixed_regressor,Best fixed regressor,regression,subject_grouped,subject_grouped,fixed,S10,Midterm 2,433,2.0,2.0,0.0,1.0,0.0,4.7107066866486225,4.701652565465631,0.037951989764255206,64.0,100.0,64.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S01,Final,779,2.0,2.0,0.0,1.0,0.0,,,,182.0,200.0,91.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S01,Midterm 1,372,2.0,2.0,0.0,1.0,0.0,,,,78.0,100.0,78.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S01,Midterm 2,371,2.1536388140161726,2.0,0.0,0.8463611859838275,0.15363881401617252,,,,82.0,100.0,82.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S02,Final,844,2.0,2.0,0.0,1.0,0.0,,,,180.0,200.0,90.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S02,Midterm 1,399,2.0025062656641603,2.0,0.08020050125313283,0.8370927318295739,0.08270676691729323,,,,82.0,100.0,82.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S02,Midterm 2,462,2.274891774891775,2.0,0.0,0.7251082251082251,0.2748917748917749,,,,85.0,100.0,85.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S03,Final,860,2.0,2.0,0.0,1.0,0.0,,,,188.0,200.0,94.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S03,Midterm 1,407,2.027027027027027,2.0,0.0,0.972972972972973,0.02702702702702703,,,,77.0,100.0,77.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S03,Midterm 2,341,1.533724340175953,2.0,0.4662756598240469,0.533724340175953,0.0,,,,90.0,100.0,90.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S04,Final,530,1.0,1.0,1.0,0.0,0.0,,,,149.0,200.0,74.5
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S04,Midterm 1,389,2.138817480719794,2.0,0.0,0.8611825192802056,0.13881748071979436,,,,75.0,100.0,75.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S04,Midterm 2,446,1.0,1.0,1.0,0.0,0.0,,,,77.0,100.0,77.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S05,Final,508,1.9330708661417322,2.0,0.06692913385826772,0.9330708661417323,0.0,,,,157.0,200.0,78.5
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S05,Midterm 1,400,2.0875,2.0,0.0,0.9125,0.0875,,,,67.0,100.0,67.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S05,Midterm 2,400,2.6825,3.0,0.0,0.3175,0.6825,,,,77.0,100.0,77.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S06,Final,797,1.998745294855709,2.0,0.0012547051442910915,0.998745294855709,0.0,,,,175.0,200.0,87.5
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S06,Midterm 1,371,2.5283018867924527,3.0,0.0,0.4716981132075472,0.5283018867924528,,,,71.0,100.0,71.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S06,Midterm 2,472,1.8347457627118644,2.0,0.1652542372881356,0.8347457627118644,0.0,,,,64.0,100.0,64.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S07,Final,654,1.0,1.0,1.0,0.0,0.0,,,,110.0,200.0,55.00000000000001
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S07,Midterm 1,412,2.3980582524271843,2.0,0.0,0.6019417475728155,0.39805825242718446,,,,64.0,100.0,64.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S07,Midterm 2,360,1.4222222222222223,1.0,0.5777777777777777,0.4222222222222222,0.0,,,,33.0,100.0,33.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S08,Final,596,1.6761744966442953,2.0,0.3691275167785235,0.5855704697986577,0.04530201342281879,,,,184.0,200.0,92.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S08,Midterm 1,359,2.3231197771587744,2.0,0.0,0.6768802228412256,0.3231197771587744,,,,92.0,100.0,92.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S08,Midterm 2,332,1.641566265060241,2.0,0.35843373493975905,0.641566265060241,0.0,,,,88.0,100.0,88.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S09,Final,473,1.0,1.0,1.0,0.0,0.0,,,,126.0,200.0,63.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S09,Midterm 1,422,2.0,2.0,0.0,1.0,0.0,,,,80.0,100.0,80.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S09,Midterm 2,414,1.0144927536231885,1.0,0.9855072463768116,0.014492753623188406,0.0,,,,39.0,100.0,39.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S10,Final,769,2.0,2.0,0.0,1.0,0.0,,,,116.0,200.0,57.99999999999999
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S10,Midterm 1,389,2.0,2.0,0.0,1.0,0.0,,,,89.0,100.0,89.0
+quantile_classifier,Best quantile classifier,classifier,subject_grouped,subject_grouped,quantile,S10,Midterm 2,433,1.5866050808314087,2.0,0.4133949191685912,0.5866050808314087,0.0,,,,64.0,100.0,64.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S01,Final,779,2.0,2.0,0.0,1.0,0.0,,,,182.0,200.0,91.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S01,Midterm 1,372,2.0,2.0,0.0,1.0,0.0,,,,78.0,100.0,78.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S01,Midterm 2,371,2.0,2.0,0.0,1.0,0.0,,,,82.0,100.0,82.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S02,Final,844,2.0,2.0,0.0,1.0,0.0,,,,180.0,200.0,90.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S02,Midterm 1,399,2.0977443609022557,2.0,0.0,0.9022556390977443,0.09774436090225563,,,,82.0,100.0,82.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S02,Midterm 2,462,2.0,2.0,0.0,1.0,0.0,,,,85.0,100.0,85.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S03,Final,860,2.0,2.0,0.0,1.0,0.0,,,,188.0,200.0,94.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S03,Midterm 1,407,2.0,2.0,0.0,1.0,0.0,,,,77.0,100.0,77.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S03,Midterm 2,341,1.7067448680351907,2.0,0.2932551319648094,0.7067448680351907,0.0,,,,90.0,100.0,90.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S04,Final,530,1.0,1.0,1.0,0.0,0.0,,,,149.0,200.0,74.5
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S04,Midterm 1,389,2.0,2.0,0.0,1.0,0.0,,,,75.0,100.0,75.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S04,Midterm 2,446,1.047085201793722,1.0,0.952914798206278,0.04708520179372197,0.0,,,,77.0,100.0,77.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S05,Final,508,2.0,2.0,0.0,1.0,0.0,,,,157.0,200.0,78.5
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S05,Midterm 1,400,2.0,2.0,0.0,1.0,0.0,,,,67.0,100.0,67.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S05,Midterm 2,400,2.485,2.0,0.0,0.515,0.485,,,,77.0,100.0,77.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S06,Final,797,2.0,2.0,0.0,1.0,0.0,,,,175.0,200.0,87.5
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S06,Midterm 1,371,2.129380053908356,2.0,0.0,0.8706199460916442,0.1293800539083558,,,,71.0,100.0,71.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S06,Midterm 2,472,2.0,2.0,0.0,1.0,0.0,,,,64.0,100.0,64.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S07,Final,654,1.0,1.0,1.0,0.0,0.0,,,,110.0,200.0,55.00000000000001
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S07,Midterm 1,412,2.0,2.0,0.0,1.0,0.0,,,,64.0,100.0,64.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S07,Midterm 2,360,1.7361111111111112,2.0,0.2638888888888889,0.7361111111111112,0.0,,,,33.0,100.0,33.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S08,Final,596,1.6778523489932886,2.0,0.34563758389261745,0.6308724832214765,0.02348993288590604,,,,184.0,200.0,92.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S08,Midterm 1,359,2.0,2.0,0.0,1.0,0.0,,,,92.0,100.0,92.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S08,Midterm 2,332,2.0,2.0,0.0,1.0,0.0,,,,88.0,100.0,88.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S09,Final,473,1.0,1.0,1.0,0.0,0.0,,,,126.0,200.0,63.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S09,Midterm 1,422,2.0,2.0,0.0,1.0,0.0,,,,80.0,100.0,80.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S09,Midterm 2,414,1.0507246376811594,1.0,0.9492753623188406,0.050724637681159424,0.0,,,,39.0,100.0,39.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S10,Final,769,2.0,2.0,0.0,1.0,0.0,,,,116.0,200.0,57.99999999999999
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S10,Midterm 1,389,2.0,2.0,0.0,1.0,0.0,,,,89.0,100.0,89.0
+quantile_random_window_classifier,Best quantile random-window classifier,classifier,random_window_inflated,random_window,quantile,S10,Midterm 2,433,1.907621247113164,2.0,0.09237875288683603,0.9076212471131639,0.0,,,,64.0,100.0,64.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S01,Final,779,3.0,3.0,0.0,0.0,1.0,7.77239677396487,7.734142290565563,0.07617286535978637,182.0,200.0,91.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S01,Midterm 1,372,3.0,3.0,0.0,0.0,1.0,5.047830969746538,5.020732796865998,0.08667223745623973,78.0,100.0,78.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S01,Midterm 2,371,3.0,3.0,0.0,0.0,1.0,8.319682343424729,8.324065249311959,0.08775666957136641,82.0,100.0,82.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S02,Final,844,3.0,3.0,0.0,0.0,1.0,7.547458845378187,7.51073048355994,0.05634069838081945,180.0,200.0,90.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S02,Midterm 1,399,3.0,3.0,0.0,0.0,1.0,5.356481521330496,5.370892814879755,0.12296015047145203,82.0,100.0,82.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S02,Midterm 2,462,3.0,3.0,0.0,0.0,1.0,8.592055428421377,8.607995326807252,0.1154184145607076,85.0,100.0,85.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S03,Final,860,3.0,3.0,0.0,0.0,1.0,7.573823458218846,7.6102535758893115,0.06628707452657923,188.0,200.0,94.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S03,Midterm 1,407,3.0,3.0,0.0,0.0,1.0,5.244508053482735,5.197987537680085,0.08585312674456892,77.0,100.0,77.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S03,Midterm 2,341,3.0,3.0,0.0,0.0,1.0,5.909154709961422,5.912835809123698,0.07106005848247231,90.0,100.0,90.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S04,Final,530,2.0,2.0,0.0,1.0,0.0,2.249342562192309,2.2694782861345373,0.06502997847082358,149.0,200.0,74.5
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S04,Midterm 1,389,3.0,3.0,0.0,0.0,1.0,5.634317099502462,5.580723131370585,0.10334669346344166,75.0,100.0,75.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S04,Midterm 2,446,3.0,3.0,0.0,0.0,1.0,6.789189334620451,6.764970232539079,0.07896095624281292,77.0,100.0,77.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S05,Final,508,3.0,3.0,0.0,0.0,1.0,7.140562972749175,7.17156915219815,0.0701112261131824,157.0,200.0,78.5
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S05,Midterm 1,400,3.0,3.0,0.0,0.0,1.0,5.1316883435431535,5.1245951825479,0.10815416862016813,67.0,100.0,67.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S05,Midterm 2,400,3.0,3.0,0.0,0.0,1.0,8.120285094196928,8.12338273427223,0.07814231548789298,77.0,100.0,77.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S06,Final,797,3.0,3.0,0.0,0.0,1.0,6.422103631680036,6.402867452502762,0.05042141508681634,175.0,200.0,87.5
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S06,Midterm 1,371,3.0,3.0,0.0,0.0,1.0,5.938704414594654,5.935569251741197,0.10788128155662301,71.0,100.0,71.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S06,Midterm 2,472,3.0,3.0,0.0,0.0,1.0,6.4817719137360355,6.478142455835876,0.11410233767481033,64.0,100.0,64.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S07,Final,654,3.0,3.0,0.0,0.0,1.0,6.25130637767486,6.319928831780039,0.11279436726616117,110.0,200.0,55.00000000000001
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S07,Midterm 1,412,3.0,3.0,0.0,0.0,1.0,5.00209763827444,4.941183339616025,0.10278529121007404,64.0,100.0,64.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S07,Midterm 2,360,3.0,3.0,0.0,0.0,1.0,5.199950999289593,5.210800945706301,0.053594520245258466,33.0,100.0,33.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S08,Final,596,3.0,3.0,0.0,0.0,1.0,8.352334479581549,8.39267402332483,0.06759087565173741,184.0,200.0,92.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S08,Midterm 1,359,2.3760445682451254,2.0,0.0,0.6239554317548747,0.37604456824512533,4.015576322094785,3.9809257759805248,0.0969310103677495,92.0,100.0,92.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S08,Midterm 2,332,3.0,3.0,0.0,0.0,1.0,5.717911930900784,5.754992510453718,0.06995414697775862,88.0,100.0,88.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S09,Final,473,3.0,3.0,0.0,0.0,1.0,4.788558448727317,4.802858359132793,0.04981067422494686,126.0,200.0,63.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S09,Midterm 1,422,3.0,3.0,0.0,0.0,1.0,5.2125668452361005,5.169404152631019,0.09371308258031806,80.0,100.0,80.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S09,Midterm 2,414,3.0,3.0,0.0,0.0,1.0,8.43510691290309,8.477965692916632,0.10386289568215336,39.0,100.0,39.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S10,Final,769,3.0,3.0,0.0,0.0,1.0,6.993902740133833,6.95538812640412,0.10208278115903045,116.0,200.0,57.99999999999999
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S10,Midterm 1,389,3.0,3.0,0.0,0.0,1.0,5.157556185665535,5.114888277364799,0.10222926054908639,89.0,100.0,89.0
+quantile_regressor,Best quantile regressor,regression,subject_grouped,subject_grouped,quantile,S10,Midterm 2,433,3.0,3.0,0.0,0.0,1.0,7.825339977538333,7.8328950608250185,0.10683049791486808,64.0,100.0,64.0
