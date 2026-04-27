@@ -1,0 +1,8 @@
+{
+  "n_feature_rows": 14761,
+  "n_exam_sessions": 30,
+  "n_models": 6,
+  "n_window_predictions": 88566,
+  "n_exam_model_summaries": 180,
+  "feature_table_contains_grade_columns": false
+}
