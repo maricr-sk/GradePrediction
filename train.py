@@ -67,12 +67,15 @@ set_config(enable_metadata_routing=True)
 # Data loading
 # ---------------------------------------------------------------------------
 
-def load_features(path: Path = FEATURES_CSV) -> tuple[pd.DataFrame, list[str], list[str]]:
-    """Load the per-window feature CSV and derive raw / z-score column lists."""
-
+def load_features(path: Path = FEATURES_CSV, min_label_std: float = 0.8) -> tuple[pd.DataFrame, list[str], list[str]]:
     df = pd.read_csv(path)
     if "is_valid" in df.columns and not df["is_valid"].all():
         df = df[df["is_valid"]].reset_index(drop=True)
+    
+    label_std = df.groupby("subject")["stress_score_raw"].transform("std")
+    n_before = df["subject"].nunique()
+    df = df[label_std >= min_label_std].reset_index(drop=True)
+    print(f"Flat-responder filter: {df['subject'].nunique()} of {n_before} subjects kept")
 
     raw_features = [
         c for c in df.columns
@@ -132,7 +135,6 @@ ALGORITHMS: dict[str, dict] = {
 }
 
 LABEL_SCHEMES: dict[str, str] = {
-    "class10": "stress_class_10",
     "class3": "stress_class_3",
 }
 
@@ -142,7 +144,7 @@ LABEL_SCHEMES: dict[str, str] = {
 # ---------------------------------------------------------------------------
 
 def _build_search(factory, param_dist) -> RandomizedSearchCV:
-    inner = GroupKFold(n_splits=N_INNER_SPLITS)
+    inner = StratifiedGroupKFold(n_splits=N_INNER_SPLITS, shuffle=True, random_state=RANDOM_STATE)
     return RandomizedSearchCV(
         estimator=factory(),
         param_distributions=param_dist,
@@ -187,8 +189,8 @@ def evaluate_config(
 
         search = _build_search(factory, param_dist)
 
-        fit_kwargs: dict = {"groups": groups_tr}
-        if uses_sample_weight:
+       fit_kwargs: dict = {"groups": groups_tr}
+       if uses_sample_weight:
             sw_tr = compute_sample_weight("balanced", y_tr)
             fit_kwargs["sample_weight"] = sw_tr
 
@@ -387,11 +389,13 @@ def _jsonable_dict(d: dict) -> dict:
 
 
 def _pick_best_params(fold_records: list[dict]) -> dict:
-    """Return the params from the fold with the highest inner_best_f1_macro."""
-
-    best = max(fold_records, key=lambda r: r["inner_best_f1_macro"])
-    return dict(best["best_params"])
-
+    from collections import Counter
+    all_params = [r["best_params"] for r in fold_records]
+    keys = all_params[0].keys()
+    return {
+        k: Counter(str(r[k]) for r in all_params).most_common(1)[0][0]
+        for k in keys
+    }
 
 # ---------------------------------------------------------------------------
 # Top-level orchestration
